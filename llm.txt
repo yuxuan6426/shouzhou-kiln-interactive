@@ -6,7 +6,7 @@ Code and original engineering text: MIT. Artifact materials and documentation vi
 
 ## Experience
 
-- [Live gallery / 在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/)
+- [Primary site (China-accessible) / 主站（国内可访问）](https://shouzhou-kiln-interactive.yuxuan.wiki/)
 - [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)
 
 ## Guides

@@ -1,6 +1,6 @@
 # Shouzhou Kiln Interactive Gallery
 
-[简体中文](README.md) · **[Explore the live gallery ↗](https://shouzhou-kiln-interactive.yuxuan.wiki/)** · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [Run locally](#run-locally) · [Development guide](docs/DEVELOPMENT.en.md)
+[简体中文](README.md) · **[Live gallery (China-accessible) ↗](https://shouzhou-kiln-interactive.yuxuan.wiki/)** · [GitHub Pages ↗](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [Run locally](#run-locally) · [Development guide](docs/DEVELOPMENT.en.md)
 
 ![Thematic illustration of celadon vessels, kiln arches and the glow of firing](docs/assets/shouzhou-kiln-cover.png)
 
@@ -14,7 +14,7 @@ Built with React, the gallery stores its data and images as local static assets 
 
 ## Browse artifacts
 
-Open the [live gallery](https://shouzhou-kiln-interactive.yuxuan.wiki/) and select an artifact from the navigation rail. The main stage presents the vessel image, Chinese and English titles, curatorial label, and feature tags. Use the Left and Right Arrow keys to step through the collection.
+The gallery is available at the [China-accessible primary site](https://shouzhou-kiln-interactive.yuxuan.wiki/) and via [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/). Open either address and select an artifact from the navigation rail to inspect the vessel image, Chinese and English titles, curatorial label, and feature tags, or use the Left and Right Arrow keys to step through the collection.
 
 ![Live application showing a celadon-glazed jar with four loops and a dragon handle, its description and the artifact navigation strip](docs/assets/gallery.png)
 
@@ -62,7 +62,7 @@ Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Serve `dist/` with any HT
 
 | Topic | Documentation |
 | --- | --- |
-| Browse the gallery | [Live gallery](https://shouzhou-kiln-interactive.yuxuan.wiki/) · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [User guide](docs/USAGE.en.md) |
+| Browse the gallery | [Primary site (China-accessible)](https://shouzhou-kiln-interactive.yuxuan.wiki/) · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [User guide](docs/USAGE.en.md) |
 | Replace or add artifacts | [Development guide](docs/DEVELOPMENT.en.md): connect runtime data, images and archive records |
 | Customize colors and layout | [Appearance guide](docs/DEVELOPMENT.en.md#2-customize-the-gallery-appearance): theme settings, global styles and components |
 | Agent development | [Agent guide](docs/AGENT_GUIDE.en.md) · [Discovery and citation](docs/DISCOVERY.en.md) · [llms.txt](llms.txt) |

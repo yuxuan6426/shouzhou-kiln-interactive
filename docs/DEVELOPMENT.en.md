@@ -157,7 +157,7 @@ npm audit
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-`npm run check` runs data validation, rights and SHA-256 verification, documentation synchronization and link checks, followed by `vite build`. The default `base: './'` supports both root-domain and subpath static hosting, and `.github/workflows/pages.yml` automatically validates, checksums and deploys `dist/` to GitHub Pages on pushes to `main`. Update `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_NOTICES.en.md` and `public/THIRD_PARTY_NOTICES.txt` after dependency upgrades.
+`npm run check` runs data validation, rights and SHA-256 verification, documentation synchronization and link checks, followed by `vite build`. The default `base: './'` supports both root-domain and subpath static hosting: the China-accessible primary site runs at `https://shouzhou-kiln-interactive.yuxuan.wiki/`, and `.github/workflows/pages.yml` automatically validates, checksums and deploys `dist/` to GitHub Pages (`https://yuxuan6426.github.io/shouzhou-kiln-interactive/`) on pushes to `main`. Update `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_NOTICES.en.md` and `public/THIRD_PARTY_NOTICES.txt` after dependency upgrades.
 
 ## 8. Discovery and citation
 

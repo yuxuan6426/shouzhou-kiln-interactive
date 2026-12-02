@@ -4,7 +4,7 @@
 
 ## Explore the gallery
 
-Open the [live gallery](https://shouzhou-kiln-interactive.yuxuan.wiki/) (or the [GitHub Pages mirror](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)). Wide viewports place the main stage and curatorial label side by side above the navigation rail; compact viewports stack the stage, title, view controls, swipeable thumbnail strip and curatorial notes in a single vertical flow. In both layouts, use the Left and Right Arrow keys to switch artifacts or the rail buttons to scroll through thumbnails.
+Open the [China-accessible primary site](https://shouzhou-kiln-interactive.yuxuan.wiki/) (or the [GitHub Pages deployment](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)). Wide viewports place the main stage and curatorial label side by side above the navigation rail; compact viewports stack the stage, title, view controls, swipeable thumbnail strip and curatorial notes in a single vertical flow. In both layouts, use the Left and Right Arrow keys to switch artifacts or the rail buttons to scroll through thumbnails.
 
 “器物视图” presents the isolated vessel view; “图录原页” presents the scanned catalog page. Among the 78 artifacts, 76 offer both views and 2 open directly in the catalog page view. Select the catalog page stage to inspect the scan in fullscreen and scroll vertically.
 

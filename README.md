@@ -1,6 +1,6 @@
 # 寿州窑文物数字展台
 
-[English](README.en.md) · **[进入在线展台 ↗](https://shouzhou-kiln-interactive.yuxuan.wiki/)** · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [本地运行](#本地运行) · [二次开发](docs/DEVELOPMENT.md)
+[English](README.en.md) · **[在线展台（国内可访问） ↗](https://shouzhou-kiln-interactive.yuxuan.wiki/)** · [GitHub Pages ↗](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [本地运行](#本地运行) · [二次开发](docs/DEVELOPMENT.md)
 
 ![青瓷器物、窑火与窑洞构成的寿州窑主题插画](docs/assets/shouzhou-kiln-cover.png)
 
@@ -14,7 +14,7 @@
 
 ## 浏览文物
 
-打开[在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/)，在底部文物导航选择展品。主展台呈现器物图像、中英文名称、展签说明与特征标签，支持使用左右方向键连续切换。
+展台已部署[国内可访问主站](https://shouzhou-kiln-interactive.yuxuan.wiki/)与基于 [GitHub Pages 的在线版本](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)。打开任一入口并在底部文物导航选择展品，主展台即呈现器物图像、中英文名称、展签说明与特征标签，支持使用左右方向键连续切换。
 
 ![展台实景：青釉四系龙柄盘口壶、展签说明与底部文物导航](docs/assets/gallery.png)
 
@@ -62,7 +62,7 @@ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 
 | 内容 | 文档 |
 | --- | --- |
-| 浏览展台 | [在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/) · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [使用指南](docs/USAGE.md) |
+| 浏览展台 | [主站（国内可访问）](https://shouzhou-kiln-interactive.yuxuan.wiki/) · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [使用指南](docs/USAGE.md) |
 | 替换或添加展品 | [二次开发教程](docs/DEVELOPMENT.md)：运行数据、图片与档案的对应关系 |
 | 调整配色与布局 | [外观开发入口](docs/DEVELOPMENT.md#2-修改展台名称与外观)：主题配置、全局样式与组件 |
 | Agent 开发 | [Agent 指南](docs/AGENT_GUIDE.md) · [检索与引用](docs/DISCOVERY.md) · [llms.txt](llms.txt) |

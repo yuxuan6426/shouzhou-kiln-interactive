@@ -55,7 +55,7 @@ const pairs = [
   ['docs/ASSET_INVENTORY', 'Artifact sources / 文物来源'],
   ['THIRD_PARTY_NOTICES', 'Software notices / 软件声明'],
 ]
-let nav = `# Shouzhou Kiln Interactive Gallery / 寿州窑交互展台\n\n> A React gallery of ${rows.length} artifacts, with archive comparison and fullscreen reading. / 包含 ${rows.length} 件文物、图录原页对照与全屏阅读的 React 展台。\n\nCode and original engineering text: MIT. Artifact materials and documentation visuals: noncommercial learning, exchange and distribution under their linked terms. / 代码与原创工程文字采用 MIT；文物素材与文档图片按所链接条款用于交流学习与非商用分发。\n\n## Experience\n\n- [Live gallery / 在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/)
+let nav = `# Shouzhou Kiln Interactive Gallery / 寿州窑交互展台\n\n> A React gallery of ${rows.length} artifacts, with archive comparison and fullscreen reading. / 包含 ${rows.length} 件文物、图录原页对照与全屏阅读的 React 展台。\n\nCode and original engineering text: MIT. Artifact materials and documentation visuals: noncommercial learning, exchange and distribution under their linked terms. / 代码与原创工程文字采用 MIT；文物素材与文档图片按所链接条款用于交流学习与非商用分发。\n\n## Experience\n\n- [Primary site (China-accessible) / 主站（国内可访问）](https://shouzhou-kiln-interactive.yuxuan.wiki/)
 - [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)\n\n## Guides\n\n`
 for (const [base, label] of pairs) for (const [suffix, lang] of [['.md', '中文'], ['.en.md', 'English']]) {
   nav += `- [${label} · ${lang}](${blob}${base}${suffix})\n`

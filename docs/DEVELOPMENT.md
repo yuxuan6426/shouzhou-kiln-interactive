@@ -157,7 +157,7 @@ npm audit
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-`npm run check` 依次运行数据校验、素材权利与哈希核验、文档同步与链接检查，并执行 `vite build`。默认 `base: './'` 支持根域名与子路径静态托管；仓库自带 `.github/workflows/pages.yml`，推送到 `main` 分支后自动完成校验、校验和归档与 GitHub Pages 部署。更新 npm 依赖后请同步维护 `THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_NOTICES.en.md` 与 `public/THIRD_PARTY_NOTICES.txt`。
+`npm run check` 依次运行数据校验、素材权利与哈希核验、文档同步与链接检查，并执行 `vite build`。默认 `base: './'` 支持根域名与子路径静态托管：线上主站（`https://shouzhou-kiln-interactive.yuxuan.wiki/`）提供国内直接访问，仓库自带的 `.github/workflows/pages.yml` 在推送到 `main` 分支后自动完成校验、校验和归档与 GitHub Pages（`https://yuxuan6426.github.io/shouzhou-kiln-interactive/`）部署。更新 npm 依赖后请同步维护 `THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_NOTICES.en.md` 与 `public/THIRD_PARTY_NOTICES.txt`。
 
 ## 8. 检索与引用
 

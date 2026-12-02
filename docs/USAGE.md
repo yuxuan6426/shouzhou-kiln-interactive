@@ -4,7 +4,7 @@
 
 ## 浏览展台
 
-打开[在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/)（或 [GitHub Pages 站点](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)）。宽屏将器物主舞台与展签说明并排呈现，底部为文物缩略图导航；窄屏按纵向顺序展示主舞台、器物名称、视图切换、可横滑的缩略图轨道与展签详情。两种布局均支持左右方向键切换展品，也可通过导航轨道两侧的按钮翻阅目录。
+打开[国内可访问主站](https://shouzhou-kiln-interactive.yuxuan.wiki/)（或基于 [GitHub Pages 的在线站点](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)）。宽屏将器物主舞台与展签说明并排呈现，底部为文物缩略图导航；窄屏按纵向顺序展示主舞台、器物名称、视图切换、可横滑的缩略图轨道与展签详情。两种布局均支持左右方向键切换展品，也可通过导航轨道两侧的按钮翻阅目录。
 
 “器物视图”展示独立器物图像，“图录原页”展示扫描书影。全馆 78 件文物中，76 件提供双视图切换，其余 2 件直接展示图录原页。点击图录原页可进入全屏阅读器上下滚动阅览。
 
