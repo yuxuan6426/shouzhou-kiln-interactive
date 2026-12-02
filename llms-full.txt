@@ -1,0 +1,1366 @@
+# Shouzhou Kiln Interactive Gallery / 寿州窑交互展台
+
+> A React gallery of 78 artifacts, with archive comparison and fullscreen reading. / 包含 78 件文物、图录原页对照与全屏阅读的 React 展台。
+
+Code and original engineering text: MIT. Artifact materials and documentation visuals: noncommercial learning, exchange and distribution under their linked terms. / 代码与原创工程文字采用 MIT；文物素材与文档图片按所链接条款用于交流学习与非商用分发。
+
+## Experience
+
+- [Live gallery / 在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/)
+- [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)
+
+## Guides
+
+- [Project overview / 项目首页 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md)
+- [Project overview / 项目首页 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md)
+- [Use the gallery / 使用指南 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.md)
+- [Use the gallery / 使用指南 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.en.md)
+- [Develop and maintain content / 开发与内容维护 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md)
+- [Develop and maintain content / 开发与内容维护 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md)
+- [Agent reading and reproduction / Agent 阅读与复现 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md)
+- [Agent reading and reproduction / Agent 阅读与复现 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md)
+- [Discovery and citation / 检索与引用 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.md)
+- [Discovery and citation / 检索与引用 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.en.md)
+- [Contribute / 参与贡献 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.md)
+- [Contribute / 参与贡献 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.en.md)
+- [Maintenance / 维护 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/MAINTENANCE.md)
+- [Maintenance / 维护 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/MAINTENANCE.en.md)
+- [Material terms / 素材条款 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)
+- [Material terms / 素材条款 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md)
+- [Artifact sources / 文物来源 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.md)
+- [Artifact sources / 文物来源 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.en.md)
+- [Software notices / 软件声明 · 中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.md)
+- [Software notices / 软件声明 · English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.en.md)
+
+## Structured resources
+
+- [Artifact catalog / 文物目录](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/catalog.json)
+- [Material manifest / 素材清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json)
+- [Repository conventions](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.md)
+- [仓库开发约定](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.zh-CN.md)
+- [Citation](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CITATION.cff)
+- [CodeMeta](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/codemeta.json)
+- [Full guides / 完整指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llms-full.txt)
+- [MIT license](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/LICENSE)
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md
+
+# 寿州窑文物数字展台
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md) · **[进入在线展台 ↗](https://shouzhou-kiln-interactive.yuxuan.wiki/)** · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [本地运行](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md#本地运行) · [二次开发](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md)
+
+![青瓷器物、窑火与窑洞构成的寿州窑主题插画](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/shouzhou-kiln-cover.png)
+
+*寿州窑主题插画 · [来源与使用说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/README.md)*
+
+寿州窑文物数字展台收录 **78 件文物**，支持器物图像浏览、图录原页对照，以及尺寸、出土与馆藏资料查阅。
+
+展台基于 React 构建，数据与图像保存在本地文件中，可直接部署为静态站点。替换 JSON 数据与图像资源即可用于其他专题展陈。
+
+**78 件文物 · 76 张器物处理图 · 图录原页对照 · 全屏阅览 · 静态部署**
+
+## 浏览文物
+
+打开[在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/)，在底部文物导航选择展品。主展台呈现器物图像、中英文名称、展签说明与特征标签，支持使用左右方向键连续切换。
+
+![展台实景：青釉四系龙柄盘口壶、展签说明与底部文物导航](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/gallery.png)
+
+*展台截图：青釉四系龙柄盘口壶（szk-003）。*
+
+| 视图切换与原页对照 | 文物资料摘要 |
+| --- | --- |
+| ![图录原页视图展示同一件文物的扫描书影与展签说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/archive-view.png) | ![文物档案摘要弹窗展示尺寸、出土、馆藏与工艺特征](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/artifact-details.png) |
+| 在“器物视图”与“图录原页”之间切换，对照器物细节与文献书影；无单独抠图的条目直接展示图录原页。 | 点击“查看文物资料”，集中查阅器物尺寸、出土与流传、馆藏单位、工艺特征及史学价值。 |
+
+<details>
+<summary><strong>展开查看：全屏阅览图录原页</strong></summary>
+
+点击图录原页进入全屏阅读器，查看高清书影与原文著录；按 `Esc` 或点击右上角按钮返回展台。
+
+![全屏阅读器展示图录原页的文字与器物细节](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/archive-fullscreen.png)
+
+</details>
+
+## 本地运行
+
+准备 **Node.js 22** 与 npm，在终端执行：
+
+```sh
+git clone https://github.com/yuxuan6426/shouzhou-kiln-interactive.git
+cd shouzhou-kiln-interactive
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+浏览器访问终端输出的地址（默认 [http://127.0.0.1:3000/](http://127.0.0.1:3000/)）。
+
+执行数据与文档检查、构建静态产物并在本地预览：
+
+```sh
+npm run check
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/) 查看生产预览。`dist/` 目录可通过任意 HTTP 静态服务器托管。
+
+**技术栈：** React 18 · Vite 6 · Tailwind CSS 4。浏览器要求：Chrome 111+、Safari 16.4+、Firefox 128+。
+
+## 使用与开发文档
+
+| 内容 | 文档 |
+| --- | --- |
+| 浏览展台 | [在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/) · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [使用指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.md) |
+| 替换或添加展品 | [二次开发教程](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md)：运行数据、图片与档案的对应关系 |
+| 调整配色与布局 | [外观开发入口](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md#2-修改展台名称与外观)：主题配置、全局样式与组件 |
+| Agent 开发 | [Agent 指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md) · [检索与引用](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.md) · [llms.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llms.txt) |
+| 查阅素材来源 | [逐件素材清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.md)与[机器可读清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json) |
+| 贡献改进或反馈问题 | [贡献指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.md) · [项目 Issues](https://github.com/yuxuan6426/shouzhou-kiln-interactive/issues) |
+
+## 许可与致谢
+
+**代码与原创工程文档采用 [MIT](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/LICENSE)**，作者为 **缪雨轩**。复用展台代码开发其他展览时请保留版权与许可声明。
+
+**文物素材允许非商用分发，仅供交流学习。** 素材授权来源为淮南师范学院美术与设计学院，适用范围见[素材使用说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)。
+
+感谢淮南师范学院美术与设计学院提供素材使用授权。第三方开源软件许可见[依赖与许可清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.md)，文档配图说明见[视觉素材说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/README.md)。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md
+
+# Shouzhou Kiln Interactive Gallery
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md) · **[Explore the live gallery ↗](https://shouzhou-kiln-interactive.yuxuan.wiki/)** · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [Run locally](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md#run-locally) · [Development guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md)
+
+![Thematic illustration of celadon vessels, kiln arches and the glow of firing](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/shouzhou-kiln-cover.png)
+
+*Shouzhou kiln thematic illustration · [Source and usage notes](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/README.md)*
+
+This gallery presents **78 Shouzhou kiln artifacts**, combining isolated vessel views, scanned catalog pages, and structured curatorial records covering dimensions, provenance, and museum collections.
+
+Built with React, the gallery stores its data and images as local static assets and deploys to any static web host. Replace the JSON records and images to adapt it for another exhibition.
+
+**78 artifacts · 76 isolated vessel views · Catalog page comparison · Fullscreen reading · Static deployment**
+
+## Browse artifacts
+
+Open the [live gallery](https://shouzhou-kiln-interactive.yuxuan.wiki/) and select an artifact from the navigation rail. The main stage presents the vessel image, Chinese and English titles, curatorial label, and feature tags. Use the Left and Right Arrow keys to step through the collection.
+
+![Live application showing a celadon-glazed jar with four loops and a dragon handle, its description and the artifact navigation strip](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/gallery.png)
+
+*Gallery screenshot: celadon-glazed dish-mouthed jar with four loops and dragon handle (szk-003).*
+
+| Vessel and catalog page views | Curatorial dossier |
+| --- | --- |
+| ![Catalog page view displaying the scanned page alongside the artifact description](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/archive-view.png) | ![Artifact record dialog displaying dimensions, excavation, collection and technical features](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/artifact-details.png) |
+| Switch between the vessel view (“器物视图”) and the catalog page (“图录原页”). Entries without a separate cutout open directly in the catalog page view. | Select “查看文物资料” to inspect dimensions, excavation and provenance, collection details, technical features, and historical significance. |
+
+<details>
+<summary><strong>Expand: read the catalog page in fullscreen</strong></summary>
+
+Select the catalog page on stage to inspect the full scan and printed commentary. Press `Esc` or select the close button to return to the gallery.
+
+![Fullscreen archive reader displaying text and artifact details on a scanned page](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/archive-fullscreen.png)
+
+</details>
+
+## Run locally
+
+Install **Node.js 22** and npm, then run:
+
+```sh
+git clone https://github.com/yuxuan6426/shouzhou-kiln-interactive.git
+cd shouzhou-kiln-interactive
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+Open the local URL printed in the terminal (default [http://127.0.0.1:3000/](http://127.0.0.1:3000/)).
+
+Run validation checks, build the static site, and preview the production bundle:
+
+```sh
+npm run check
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Serve `dist/` with any HTTP static server.
+
+**Stack:** React 18 · Vite 6 · Tailwind CSS 4. Browser requirements: Chrome 111+, Safari 16.4+, Firefox 128+.
+
+## Usage and development guides
+
+| Topic | Documentation |
+| --- | --- |
+| Browse the gallery | [Live gallery](https://shouzhou-kiln-interactive.yuxuan.wiki/) · [GitHub Pages](https://yuxuan6426.github.io/shouzhou-kiln-interactive/) · [User guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.en.md) |
+| Replace or add artifacts | [Development guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md): connect runtime data, images and archive records |
+| Customize colors and layout | [Appearance guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md#2-customize-the-gallery-appearance): theme settings, global styles and components |
+| Agent development | [Agent guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md) · [Discovery and citation](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.en.md) · [llms.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llms.txt) |
+| Find material sources | [Artifact inventory](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.en.md) and [machine-readable manifest](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json) |
+| Contribute or report an issue | [Contribution guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.en.md) · [Project issues](https://github.com/yuxuan6426/shouzhou-kiln-interactive/issues) |
+
+## Licensing and acknowledgments
+
+**Code and original engineering documentation are licensed under [MIT](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/LICENSE)**, authored by **缪雨轩 (Miao Yuxuan)**. Retain the copyright and license notices when reusing the gallery codebase.
+
+**Artifact materials may be distributed for noncommercial learning and exchange.** Material authorization is provided by the School of Art and Design, Huainan Normal University (淮南师范学院美术与设计学院); see the [material terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md).
+
+Thanks to the School of Art and Design, Huainan Normal University, for authorizing the use of the materials. See [third-party software notices](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.en.md) and the [visual asset notes](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/README.md) for software credits and documentation visuals.
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.md
+
+# 使用指南
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.en.md) · [项目首页](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md) · [开发指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md)
+
+## 浏览展台
+
+打开[在线展台](https://shouzhou-kiln-interactive.yuxuan.wiki/)（或 [GitHub Pages 站点](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)）。宽屏将器物主舞台与展签说明并排呈现，底部为文物缩略图导航；窄屏按纵向顺序展示主舞台、器物名称、视图切换、可横滑的缩略图轨道与展签详情。两种布局均支持左右方向键切换展品，也可通过导航轨道两侧的按钮翻阅目录。
+
+“器物视图”展示独立器物图像，“图录原页”展示扫描书影。全馆 78 件文物中，76 件提供双视图切换，其余 2 件直接展示图录原页。点击图录原页可进入全屏阅读器上下滚动阅览。
+
+点击“查看文物资料”打开档案摘要面板，集中查阅器物尺寸、出土与流传、馆藏信息、工艺特征与史学价值。按 `Esc` 或点击关闭按钮退出资料面板或全屏阅读器；弹层打开期间支持 `Tab` 与 `Shift+Tab` 焦点循环，关闭后焦点自动回到原入口按钮。
+
+## 本地启动
+
+准备 Node.js 22 与 npm：
+
+```sh
+git clone https://github.com/yuxuan6426/shouzhou-kiln-interactive.git
+cd shouzhou-kiln-interactive
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+默认开发地址为 `http://127.0.0.1:3000/`（以终端实际输出为准）。首次安装依赖需访问 npm 仓库；日常开发与构建仅依赖 Node.js，Python 仅用于可选的 WebP 缩略图批量重建。
+
+## 构建与静态托管
+
+```sh
+npm run check
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+访问 `http://127.0.0.1:4173/` 预览静态构建产物。`dist/` 目录可通过任意 HTTP 静态服务器部署于公网域名、子路径或内网环境；图像资源与样式均在本地打包，无需外部 CDN。
+
+浏览器要求：Chrome 111+、Safari 16.4+、Firefox 128+。当视口宽度不小于 1024 CSS 像素且宽高比大于 1:1 时启用宽屏展台布局，其余尺寸启用窄屏纵向布局；嵌入 `iframe` 时依据 `iframe` 自身视口响应切换，并保留当前选中展品、视图状态与已打开的弹层。
+
+## 常见问题
+
+| 情况 | 处理方法 |
+| --- | --- |
+| 端口被占用 | 停止占用进程，或向 `dev` / `preview` 传入其他 `--port` |
+| 预览内容未更新 | 重新执行 `npm run build` 后刷新浏览器 |
+| 单张图片加载异常 | 检查图片路径、部署子路径与网络连接，恢复后点击“重试加载” |
+| 直接双击打开 HTML 无法运行 | 使用本地或远程 HTTP 静态服务器访问 `dist/` |
+| 数据或权利清单校验报错 | 按终端提示核对来源清单、实际文件与 SHA-256，见[二次开发教程](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md) |
+
+文物素材用于交流学习与非商用分发，详见[素材使用说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.en.md
+
+# User guide
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.md) · [Project home](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md) · [Development guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md)
+
+## Explore the gallery
+
+Open the [live gallery](https://shouzhou-kiln-interactive.yuxuan.wiki/) (or the [GitHub Pages mirror](https://yuxuan6426.github.io/shouzhou-kiln-interactive/)). Wide viewports place the main stage and curatorial label side by side above the navigation rail; compact viewports stack the stage, title, view controls, swipeable thumbnail strip and curatorial notes in a single vertical flow. In both layouts, use the Left and Right Arrow keys to switch artifacts or the rail buttons to scroll through thumbnails.
+
+“器物视图” presents the isolated vessel view; “图录原页” presents the scanned catalog page. Among the 78 artifacts, 76 offer both views and 2 open directly in the catalog page view. Select the catalog page stage to inspect the scan in fullscreen and scroll vertically.
+
+Select “查看文物资料” to inspect structured dimensions, excavation and provenance, collection records, technical features and historical significance. Press `Esc` or select the close button to exit either dialog. While a dialog is open, `Tab` and `Shift+Tab` cycle focus inside the modal, and closing restores focus to the trigger button.
+
+## Run locally
+
+Install Node.js 22 and npm:
+
+```sh
+git clone https://github.com/yuxuan6426/shouzhou-kiln-interactive.git
+cd shouzhou-kiln-interactive
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+The default development address is `http://127.0.0.1:3000/` (check terminal output if the port changes). Initial installation requires access to the npm registry; running and building require Node.js only, while Python is optional for regenerating WebP thumbnails.
+
+## Build and host statically
+
+```sh
+npm run check
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open `http://127.0.0.1:4173/` to inspect the production bundle. Serve `dist/` with any HTTP static server on a root domain, subpath or local intranet; images and styles are bundled locally without external CDNs.
+
+Browser requirements: Chrome 111+, Safari 16.4+, Firefox 128+. Viewports at least 1024 CSS pixels wide with a landscape aspect ratio use the wide layout, and all other sizes use the compact layout. When embedded in an `iframe`, layout queries follow the `iframe` viewport while preserving the active artifact, view mode and open dialog across resizes.
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| Port already in use | Stop the conflicting process or pass a different `--port` to `dev` / `preview` |
+| Preview shows stale output | Run `npm run build` again and refresh the browser |
+| Image fails to load | Check asset paths, deployment subpath and network connectivity, then select the retry button |
+| Opening `index.html` over `file://` fails | Serve `dist/` through an HTTP static server |
+| Data or manifest validation fails | Align the manifest, files and SHA-256 checksums as documented in the [development guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md) |
+
+Artifact materials are provided for learning, exchange and noncommercial distribution; see [material terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md).
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md
+
+# 二次开发教程
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md) · [项目首页](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md) · [Agent 指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md)
+
+以下命令均在项目根目录执行。准备 Node.js 22，通过 `npm ci` 安装依赖，`npm run dev -- --host 127.0.0.1` 启动开发服务器。
+
+## 1. 理解数据流
+
+```text
+src/data/shouzhou_ceramics.json
+  → App.jsx 解析资源路径，维护当前展品、视图模式与弹层状态
+  → ArtifactRail 渲染底部横向缩略图轨道
+  → CeramicDisplay 渲染器物视图与图录原页舞台
+  → DataPanel 渲染文物档案摘要弹窗
+  → ArchiveReader 渲染图录原页全屏阅读器
+```
+
+`public/assets/ceramics/archive/index.json` 与逐件 `szk-*.json` 保存档案来源索引与解析文本，由构建期校验脚本与运行数据保持同步。`public/` 下的静态资源会完整复制到 `dist/`，替换展览内容前请确认所用图文资源的授权范围，详见[素材使用说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)。
+
+## 2. 修改展台名称与外观
+
+项目采用 Tailwind CSS 4.3 与 `@tailwindcss/vite`。`src/index.css` 通过 `@config` 加载 `tailwind.config.js` 中的主题色板，并通过 `@source` 指定模板扫描目录；新增样式类请使用完整字面量，便于构建阶段静态提取。
+
+| 需求 | 文件 | 修改位置 |
+| --- | --- | --- |
+| 浏览器标签标题 | `index.html` | `<title>` |
+| 展台中英文标题 | `src/App.jsx` | 顶部标题栏 |
+| 青瓷与青铜主题色板 | `tailwind.config.js` | `theme.extend.colors` |
+| 全局字体、动效与滚动条样式 | `src/index.css` | 全局规则与工具类 |
+| 缩略图单次滚动步长 | `src/constants/index.js` | `RAIL_SCROLL_STEP` |
+| 舞台与视图切换 | `src/components/CeramicDisplay.jsx` | `ModeToggle`、`AssetStage`、`ArchiveStage` |
+| 档案摘要弹窗与尺寸展示 | `src/components/DataPanel.jsx` | `getDimensionEntries` 与各信息卡片 |
+
+默认字体栈使用本机安装的衬线字体（`Noto Serif SC` / `Source Han Serif SC`）。若新增打包字体或第三方图标库，请同步更新许可声明。
+
+## 3. 修改已有文物
+
+1. 在 `src/data/shouzhou_ceramics.json` 中按 `archiveId` 定位条目，编辑展签说明、年代、尺寸或馆藏字段。
+2. 若调整中英文名称或 `assetSlug`，同步更新 `public/assets/ceramics/archive/index.json` 与对应 `szk-*.json` 中的 `titleZh`、`titleEn`、`assetSlug`、`targetBaseName`。
+3. 替换图片时同步原图、处理图与缩略图文件名；运行数据中的路径以 `/assets/ceramics/` 开头，由 `App.jsx` 结合 Vite `BASE_URL` 解析。
+4. 更新 `docs/asset-rights.json` 中受影响文件的 SHA-256 校验值，运行 `npm run docs:generate` 刷新目录与双语清单。
+5. 执行 `npm run check` 并在浏览器中核验该条目的主舞台与弹窗显示。
+
+`dimensions` 支持按器物形制选用语义化正数键：`mouthDiameter`（口径）、`bellyCircumference`（腹围）、`diameter`（直径）、`baseDiameter`（底径/底座径）、`length`（长度/枕面长）、`width`（宽度/枕面宽）、`thickness`（厚度）、`baseLength`（底座长）、`baseWidth`（底座宽）、`height`（高度）与 `unit`（单位）。未知字段直接省略或留空字符串，不使用 `0`、负数或“不详”等占位文本。
+
+`hiddenFields` 支持按条目在界面上隐藏指定分区（`dynasty`、`period`、`dimensions`、`excavation`、`collection`、`description`、`highlightTags`、`technicalFeatures`、`historicalSignificance`）；静态 JSON 本身仍随站点发布。
+
+## 4. 添加一件展品：完整字段示例
+
+以下虚构条目（编号 `szk-079`）演示标准数据结构。请准备自有或具备明确授权的 PNG 图像放入 `public/assets/ceramics/szk-079-demo-vase.png`；若有透明背景器物图则放入 `public/assets/ceramics/processed/szk-079-demo-vase.png`，无处理图时省略 `processedImageUrl` 即可默认展示图录原页。
+
+向 `src/data/shouzhou_ceramics.json` 数组末尾追加：
+
+```json
+{
+  "id": "szk-079",
+  "archiveId": "szk-079",
+  "name": "示例瓶（结构演示）",
+  "nameEn": "Demo Vase",
+  "assetSlug": "demo-vase",
+  "dynasty": "唐",
+  "period": "618-907年",
+  "dimensions": { "mouthDiameter": 8.5, "baseDiameter": 7.2, "height": 21.0, "unit": "厘米" },
+  "excavation": {},
+  "collection": {},
+  "description": "用于演示字段结构的示例条目。",
+  "highlightTags": ["结构演示"],
+  "technicalFeatures": [],
+  "historicalSignificance": "",
+  "imageUrl": "/assets/ceramics/szk-079-demo-vase.png",
+  "thumbnailUrl": "/assets/ceramics/thumbs/szk-079-demo-vase.webp"
+}
+```
+
+向 `public/assets/ceramics/archive/index.json` 数组末尾追加：
+
+```json
+{
+  "id": "szk-079",
+  "archiveId": "szk-079",
+  "sourceFileName": "demo-vase-original.png",
+  "targetBaseName": "szk-079-demo-vase",
+  "titleZh": "示例瓶（结构演示）",
+  "titleEn": "Demo Vase",
+  "assetSlug": "demo-vase",
+  "imageUrl": "/assets/ceramics/szk-079-demo-vase.png",
+  "processedImageUrl": ""
+}
+```
+
+新建 `public/assets/ceramics/archive/szk-079.json`：
+
+```json
+{
+  "archiveId": "szk-079",
+  "sourceFileName": "demo-vase-original.png",
+  "targetBaseName": "szk-079-demo-vase",
+  "titleZh": "示例瓶（结构演示）",
+  "titleEn": "Demo Vase",
+  "assetSlug": "demo-vase",
+  "ocrText": "",
+  "dimensionsRaw": "口径8.5厘米，底径7.2厘米，高21.0厘米",
+  "dimensionsParsed": { "mouthDiameter": 8.5, "baseDiameter": 7.2, "height": 21.0, "unit": "厘米" },
+  "catalogSummary": "用于演示数据结构的示例条目。",
+  "confidenceNotes": ""
+}
+```
+
+如需批量重新生成 WebP 缩略图（最长边 320 像素，优先读取同名处理图），可在安装 Pillow 的 Python 3.10+ 环境中运行：
+
+```sh
+python scripts/generate_thumbnails.py
+```
+
+随后将新条目的来源、授权标识与文件 SHA-256 补入 `docs/asset-rights.json`，执行 `npm run docs:generate` 与 `npm run check`。
+
+## 5. 维护来源与权利清单
+
+`docs/asset-rights.json`（`schemaVersion: 2`）字段结构：
+
+| 字段 | 含义 |
+| --- | --- |
+| `sources` | 来源标识、原始文件名模式与书目核实状态 |
+| `authorizations` | 授权来源、记录日期、允许用途与条款文件引用 |
+| `records` | 每件文物的 `archiveId`、`runtimeId`、原文件名与关联文件哈希 |
+| `records[].processingMetadata` | 衍生图像的加工链路与提取时间记录 |
+| `records[].files` | `role`（`archive-image` / `processed-image` / `thumbnail` / `archive-text`）、路径、`hashMode` 与 SHA-256 |
+| `sharedFiles` | 运行数据与汇总档案索引的跨条目哈希记录 |
+
+二进制图片使用 `hashMode: "raw-bytes"`；JSON 文件使用 `hashMode: "utf8-lf"`（计算哈希前将 CRLF 统一为 LF，消除跨操作系统换行差异）。在项目根目录计算单个文件哈希：
+
+```sh
+node --input-type=module -e "import fs from 'node:fs'; import {createHash} from 'node:crypto'; const p=process.argv[1]; const b=fs.readFileSync(p); console.log(createHash('sha256').update(p.endsWith('.json')?b.toString('utf8').replace(/\r\n/g,'\n'):b).digest('hex'))" src/data/shouzhou_ceramics.json
+```
+
+文档配图与封面单独登记在 `docs/assets/manifest.json` 中，`npm run rights:check` 会同时核验两份清单。修改后依次执行：
+
+```sh
+npm run docs:generate
+npm run check
+```
+
+删除展品时，同步移除运行数据条目、档案索引条目、逐件解析件、`public/` 下对应图片及 `docs/asset-rights.json` 记录，并更新汇总文件哈希。
+
+## 6. 交互修改与回归验证
+
+- 主舞台图片地址直接由当前选中条目与视图模式派生，切换展品时自动重挂载图片状态。
+- 宽屏（宽度 ≥ 1024px 且宽高比 > 1:1）采用固定单屏三段式舞台布局，展签与弹窗正文通过 `.detail-scroll` 提供细滚动条；窄屏采用单列流式布局与独立横滑缩略图轨道。
+- `GalleryDialog` 通过 Portal 挂载到 `document.body`，开启时将底层展台设为 `inert` 并暂停方向键切页，支持 `Escape` 关闭、`Tab` / `Shift+Tab` 焦点循环以及关闭后焦点归位。
+- 界面修改后请在桌面视口（如 `1440×900`、`1280×800`）与移动视口（如 `390×844`、`320×568`）下核查首屏加载、方向键导航、双视图切换、不同器型尺寸标签及全屏阅读表现。
+
+## 7. 构建、检查与部署
+
+```sh
+npm run check
+npm audit
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+`npm run check` 依次运行数据校验、素材权利与哈希核验、文档同步与链接检查，并执行 `vite build`。默认 `base: './'` 支持根域名与子路径静态托管；仓库自带 `.github/workflows/pages.yml`，推送到 `main` 分支后自动完成校验、校验和归档与 GitHub Pages 部署。更新 npm 依赖后请同步维护 `THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_NOTICES.en.md` 与 `public/THIRD_PARTY_NOTICES.txt`。
+
+## 8. 检索与引用
+
+`llms.txt`、`docs/catalog.json` 与检索命令说明见[检索、导览与引用](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.md)；代码与数据定位工作流见 [Agent 指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md)。引用本软件请参考 [CITATION.cff](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CITATION.cff) 或 [codemeta.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/codemeta.json)；引用具体文物资料请注明 `archiveId` 及对应来源记录。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md
+
+# Development guide
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md) · [Project home](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md) · [Agent guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md)
+
+Run commands from the project root. Install Node.js 22, run `npm ci`, and start the development server with `npm run dev -- --host 127.0.0.1`.
+
+## 1. Understand the data flow
+
+```text
+src/data/shouzhou_ceramics.json
+  → App.jsx resolves asset URLs and owns selected artifact, view mode and active dialog state
+  → ArtifactRail renders the horizontal thumbnail strip
+  → CeramicDisplay renders the vessel view and catalog page stage
+  → DataPanel renders the curatorial record dialog
+  → ArchiveReader renders the fullscreen catalog page reader
+```
+
+`public/assets/ceramics/archive/index.json` and the individual `szk-*.json` files store archival index entries and extracted source records, kept aligned with runtime data by validation scripts. Vite copies all files in `public/` into `dist/`; confirm permissions before replacing exhibition materials, as outlined in [material terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md).
+
+## 2. Customize the gallery appearance
+
+Tailwind CSS 4.3 runs through `@tailwindcss/vite` in `vite.config.js`. `src/index.css` loads the palette in `tailwind.config.js` via `@config` and declares template scan paths via `@source`. Write complete Tailwind class literals so static scanning picks them up reliably.
+
+| Goal | File | Location |
+| --- | --- | --- |
+| Browser tab title | `index.html` | `<title>` |
+| Chinese and English gallery titles | `src/App.jsx` | Header banner |
+| Celadon and bronze color palettes | `tailwind.config.js` | `theme.extend.colors` |
+| Fonts, animations and scrollbar rules | `src/index.css` | Global styles and utility classes |
+| Thumbnail rail scroll step | `src/constants/index.js` | `RAIL_SCROLL_STEP` |
+| Main stage and view toggle | `src/components/CeramicDisplay.jsx` | `ModeToggle`, `AssetStage`, `ArchiveStage` |
+| Curatorial dialog and dimension rows | `src/components/DataPanel.jsx` | `getDimensionEntries` and detail sections |
+
+The default font stack references locally installed serif fonts (`Noto Serif SC` / `Source Han Serif SC`). Update third-party notices whenever bundling custom font files or additional icon sets.
+
+## 3. Edit an artifact
+
+1. Locate the entry by `archiveId` in `src/data/shouzhou_ceramics.json` and update its curatorial description, period, dimensions or collection fields.
+2. When modifying Chinese/English names or `assetSlug`, synchronize `titleZh`, `titleEn`, `assetSlug` and `targetBaseName` in `public/assets/ceramics/archive/index.json` and the matching `szk-*.json` sidecar.
+3. Keep original scans, processed cutouts and WebP thumbnails aligned by base filename. Runtime paths start with `/assets/ceramics/` and resolve against Vite's `BASE_URL` in `App.jsx`.
+4. Recompute SHA-256 values for changed files in `docs/asset-rights.json`, then run `npm run docs:generate` to update the catalog and bilingual inventories.
+5. Run `npm run check` and verify the updated stage and dialog in the browser.
+
+`dimensions` supports positive numeric keys matched to vessel geometry: `mouthDiameter`, `bellyCircumference`, `diameter`, `baseDiameter`, `length`, `width`, `thickness`, `baseLength`, `baseWidth` and `height`, paired with `unit`. Omit unknown fields or leave strings empty rather than storing `0`, negative numbers or placeholder words.
+
+`hiddenFields` hides specified UI sections (`dynasty`, `period`, `dimensions`, `excavation`, `collection`, `description`, `highlightTags`, `technicalFeatures`, `historicalSignificance`) while the static JSON remains part of the published bundle.
+
+## 4. Add an artifact: complete field examples
+
+The fictional entry `szk-079` illustrates the expected structure. Place a properly licensed PNG at `public/assets/ceramics/szk-079-demo-vase.png`; add an optional background-removed cutout at `public/assets/ceramics/processed/szk-079-demo-vase.png`, or omit `processedImageUrl` to open directly in the catalog page view.
+
+Append to `src/data/shouzhou_ceramics.json`:
+
+```json
+{
+  "id": "szk-079",
+  "archiveId": "szk-079",
+  "name": "示例瓶（结构演示）",
+  "nameEn": "Demo Vase",
+  "assetSlug": "demo-vase",
+  "dynasty": "唐",
+  "period": "618-907年",
+  "dimensions": { "mouthDiameter": 8.5, "baseDiameter": 7.2, "height": 21.0, "unit": "厘米" },
+  "excavation": {},
+  "collection": {},
+  "description": "用于演示字段结构的示例条目。",
+  "highlightTags": ["结构演示"],
+  "technicalFeatures": [],
+  "historicalSignificance": "",
+  "imageUrl": "/assets/ceramics/szk-079-demo-vase.png",
+  "thumbnailUrl": "/assets/ceramics/thumbs/szk-079-demo-vase.webp"
+}
+```
+
+Append to `public/assets/ceramics/archive/index.json`:
+
+```json
+{
+  "id": "szk-079",
+  "archiveId": "szk-079",
+  "sourceFileName": "demo-vase-original.png",
+  "targetBaseName": "szk-079-demo-vase",
+  "titleZh": "示例瓶（结构演示）",
+  "titleEn": "Demo Vase",
+  "assetSlug": "demo-vase",
+  "imageUrl": "/assets/ceramics/szk-079-demo-vase.png",
+  "processedImageUrl": ""
+}
+```
+
+Create `public/assets/ceramics/archive/szk-079.json`:
+
+```json
+{
+  "archiveId": "szk-079",
+  "sourceFileName": "demo-vase-original.png",
+  "targetBaseName": "szk-079-demo-vase",
+  "titleZh": "示例瓶（结构演示）",
+  "titleEn": "Demo Vase",
+  "assetSlug": "demo-vase",
+  "ocrText": "",
+  "dimensionsRaw": "口径8.5厘米，底径7.2厘米，高21.0厘米",
+  "dimensionsParsed": { "mouthDiameter": 8.5, "baseDiameter": 7.2, "height": 21.0, "unit": "厘米" },
+  "catalogSummary": "用于演示数据结构的示例条目。",
+  "confidenceNotes": ""
+}
+```
+
+To regenerate WebP thumbnails (longest edge 320 px, preferring processed cutouts when available) in a Python 3.10+ environment with Pillow installed:
+
+```sh
+python scripts/generate_thumbnails.py
+```
+
+Record the new item's source reference, authorization ID and SHA-256 hashes in `docs/asset-rights.json`, then run `npm run docs:generate` and `npm run check`.
+
+## 5. Maintain sources and file versions
+
+`docs/asset-rights.json` (`schemaVersion: 2`) structure:
+
+| Field | Meaning |
+| --- | --- |
+| `sources` | Source identifiers, filename patterns and bibliographic verification status |
+| `authorizations` | Authorization source, recording date, permitted uses and license references |
+| `records` | `archiveId`, `runtimeId`, original filename and associated file checksums per artifact |
+| `records[].processingMetadata` | Recorded extraction and image-processing pipeline metadata |
+| `records[].files` | `role` (`archive-image` / `processed-image` / `thumbnail` / `archive-text`), path, `hashMode` and SHA-256 |
+| `sharedFiles` | Cross-collection checksums for runtime JSON and archive index |
+
+Binary images use `hashMode: "raw-bytes"`; JSON files use `hashMode: "utf8-lf"` (normalizing CRLF to LF before hashing). Compute a file's SHA-256 from the project root:
+
+```sh
+node --input-type=module -e "import fs from 'node:fs'; import {createHash} from 'node:crypto'; const p=process.argv[1]; const b=fs.readFileSync(p); console.log(createHash('sha256').update(p.endsWith('.json')?b.toString('utf8').replace(/\r\n/g,'\n'):b).digest('hex'))" src/data/shouzhou_ceramics.json
+```
+
+Homepage cover art and screenshots are tracked in `docs/assets/manifest.json` and validated alongside artifact files by `npm run rights:check`. After updating hashes, run:
+
+```sh
+npm run docs:generate
+npm run check
+```
+
+When removing an artifact, delete its runtime entry, archive index entry, sidecar JSON, dedicated images in `public/` and `docs/asset-rights.json` record, then refresh shared file hashes.
+
+## 6. Interaction changes and regression checks
+
+- Stage image sources derive directly from the active artifact and view mode, remounting cleanly on selection changes.
+- Wide viewports (`min-width: 1024px` and `aspect-ratio > 1/1`) render a fixed-height three-band exhibition frame with subtle `.detail-scroll` scrollbars on long text; compact viewports render a single vertical scroll container with an independent horizontal thumbnail rail.
+- `GalleryDialog` portals to `document.body`, marks the background gallery `inert`, pauses arrow-key navigation while open, traps `Tab` / `Shift+Tab`, closes on `Escape` and restores focus to the trigger control.
+- Verify UI changes across desktop (`1440×900`, `1280×800`) and mobile (`390×844`, `320×568`) viewports, checking initial load, arrow-key navigation, dual-view toggles, semantic dimension labels across vessel types and fullscreen reading.
+
+## 7. Build, check and deploy
+
+```sh
+npm run check
+npm audit
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+`npm run check` runs data validation, rights and SHA-256 verification, documentation synchronization and link checks, followed by `vite build`. The default `base: './'` supports both root-domain and subpath static hosting, and `.github/workflows/pages.yml` automatically validates, checksums and deploys `dist/` to GitHub Pages on pushes to `main`. Update `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_NOTICES.en.md` and `public/THIRD_PARTY_NOTICES.txt` after dependency upgrades.
+
+## 8. Discovery and citation
+
+See the [discovery guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.en.md) for `llms.txt`, `docs/catalog.json` and catalog search commands, and the [Agent guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md) for code and content workflows. Cite the software via [CITATION.cff](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CITATION.cff) or [codemeta.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/codemeta.json), and cite individual artifacts with their `archiveId` and source record.
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md
+
+# Agent 阅读与开发指南
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md) · [项目首页](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md) · [索引说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.md)
+
+## 文件导航
+
+| 任务 | 入口 | 关键文件 |
+| --- | --- | --- |
+| 了解作品与交互 | [项目首页](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md)、[使用指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.md) | `src/App.jsx`、`src/components/` |
+| 检索单件文物 | [机器目录](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/catalog.json)、[素材清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.md) | `src/data/shouzhou_ceramics.json` |
+| 调整外观与布局 | [二次开发教程](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md) | `src/components/`、`src/index.css`、`tailwind.config.js` |
+| 新增或修订文物 | [完整字段示例](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md#4-添加一件展品完整字段示例) | 运行数据、档案索引、逐件解析件与权利清单 |
+| 核查许可与来源 | [素材使用说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)、[第三方声明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.md) | `LICENSE`、`docs/asset-rights.json` |
+
+仓库开发约定见 [AGENTS.md](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.md)（[中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.zh-CN.md)）。`llms.txt` 提供文档索引，`llms-full.txt` 合并核心中英文指南全文。
+
+## 查找文物与来源
+
+```sh
+npm run catalog:search -- szk-003
+npm run catalog:search -- "Celadon-glazed"
+npm run catalog:search -- 龙柄
+```
+
+检索输出为 JSON 数组，通过稳定标识 `archiveId`（`szk-001` 至 `szk-078`）关联运行记录、图录原页、器物处理图与逐件解析件。说明软件行为时以源码与实际运行表现为准；说明文物信息时引用 `archiveId` 及已核实的档案记录，未知的书目版次与印刷页码保持留空。
+
+## 安装与运行
+
+```sh
+git clone https://github.com/yuxuan6426/shouzhou-kiln-interactive.git
+cd shouzhou-kiln-interactive
+npm ci
+npm run check
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+使用 Node.js 22，本地预览默认监听 `http://127.0.0.1:4173/`。
+
+## 内容维护流程
+
+1. 运行 `npm run catalog:search -- szk-003` 定位目标条目及其关联文件路径。
+2. 同步修改 `src/data/shouzhou_ceramics.json`、`public/assets/ceramics/archive/index.json` 与对应 `szk-*.json`。
+3. 更新 `docs/asset-rights.json` 中受影响文件的 SHA-256 校验值。
+4. 运行 `npm run docs:generate` 与 `npm run check`。
+5. 在浏览器中核验该展品的双视图切换、档案摘要弹窗与全屏原页阅览。
+
+## 界面维护流程
+
+修改弹层或舞台组件时，重点检查 `GalleryDialog.jsx` Portal 挂载、底层 `inert` 锁定、`Escape` 关闭、`Tab` / `Shift+Tab` 焦点循环以及宽屏/窄屏切换时的状态保持。若校验脚本报错，按提示的 `archiveId` 或文件路径修正源文件后重新执行 `npm run docs:generate` 与 `npm run check`。提交流程见[贡献指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.md)。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md
+
+# Agent reading and development guide
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md) · [Project home](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md) · [Discovery guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.en.md)
+
+## File navigation
+
+| Task | Start here | Key files |
+| --- | --- | --- |
+| Understand the gallery | [Home](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md), [user guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.en.md) | `src/App.jsx`, `src/components/` |
+| Locate an artifact | [Machine catalog](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/catalog.json), [material inventory](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.en.md) | `src/data/shouzhou_ceramics.json` |
+| Change layout or theme | [Development guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md) | `src/components/`, `src/index.css`, `tailwind.config.js` |
+| Add or revise an artifact | [Field examples](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md#4-add-an-artifact-complete-field-examples) | Runtime data, archive index, sidecars and rights manifest |
+| Check licensing and sources | [Material terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md), [third-party notices](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.en.md) | `LICENSE`, `docs/asset-rights.json` |
+
+Repository conventions live in [AGENTS.md](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.md) ([Chinese](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.zh-CN.md)). `llms.txt` provides structured links, and `llms-full.txt` bundles the core bilingual documentation.
+
+## Find artifacts and sources
+
+```sh
+npm run catalog:search -- szk-003
+npm run catalog:search -- "Celadon-glazed"
+npm run catalog:search -- 龙柄
+```
+
+Search results return JSON arrays keyed by the stable `archiveId` (`szk-001` through `szk-078`), linking runtime records, scanned catalog pages, processed vessel cutouts and sidecar files. Ground software descriptions in component source code and observed runtime behavior; cite `archiveId` and verified archival records when describing artifacts, leaving unverified bibliographic editions and printed page numbers blank.
+
+## Install and run
+
+```sh
+git clone https://github.com/yuxuan6426/shouzhou-kiln-interactive.git
+cd shouzhou-kiln-interactive
+npm ci
+npm run check
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Use Node.js 22. The production preview serves `http://127.0.0.1:4173/` by default.
+
+## Content maintenance workflow
+
+1. Run `npm run catalog:search -- szk-003` to inspect the record and its associated file paths.
+2. Synchronize edits across `src/data/shouzhou_ceramics.json`, `public/assets/ceramics/archive/index.json` and the matching `szk-*.json` sidecar.
+3. Recompute SHA-256 hashes for modified files in `docs/asset-rights.json`.
+4. Run `npm run docs:generate` and `npm run check`.
+5. Verify both stage views, the curatorial record dialog and the fullscreen reader in a browser.
+
+## UI maintenance workflow
+
+When modifying stage or modal components, verify `GalleryDialog.jsx` portal mounting, background `inert` locking, `Escape` dismissal, `Tab` / `Shift+Tab` focus cycling and state preservation across wide and compact viewports. If validation fails, resolve the reported `archiveId` or file path and rerun `npm run docs:generate` and `npm run check`. Submission guidelines are in [CONTRIBUTING.en.md](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.en.md).
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.md
+
+# 检索、导览与引用
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.en.md) · [首页](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md) · [Agent 指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md)
+
+| 文件 | 用途 |
+| --- | --- |
+| [llms.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llms.txt) | 中英文核心文档结构化导航 |
+| [llm.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llm.txt) | 与 `llms.txt` 内容一致的兼容入口 |
+| [llms-full.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llms-full.txt) | 核心双语指南合并全文，内置仓库绝对链接 |
+| [catalog.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/catalog.json) | 78 件文物的稳定标识、中英文名称、时期、标签与文件路径 |
+| [asset-rights.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json) | 逐件素材来源、授权范围、加工元数据与 SHA-256 校验值 |
+| [CITATION.cff](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CITATION.cff)、[CodeMeta](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/codemeta.json) | 软件作者、仓库地址与学术引用元数据 |
+
+上述索引供检索工具与代码助手直接读取；前端应用在运行时仅加载 `src/data/shouzhou_ceramics.json`。
+
+## 生成与检查
+
+```sh
+npm run docs:generate
+npm run docs:check
+npm run catalog:search -- szk-003
+```
+
+`docs:generate` 读取运行 JSON、权利清单与核心 Markdown，按固定顺序确定性生成 `docs/catalog.json`、双语素材清单及 `llms.txt`、`llm.txt`、`llms-full.txt`。`docs:check` 比对派生文件是否最新，并校验全仓相对链接、图片路径、标题锚点与 JSON 示例语法。
+
+`catalog:search` 支持按 `archiveId` 或中英文关键词（多词取交集）检索，输出标准 JSON 数组；直接运行 `node scripts/search_catalog.mjs szk-003` 可获得不含 npm 前缀日志的纯 JSON 输出。
+
+## 引用与复用
+
+引用展台软件请注明作者 **缪雨轩**、项目名称与仓库地址（`https://github.com/yuxuan6426/shouzhou-kiln-interactive`）。引用具体文物图像或著录信息请注明 `archiveId` 及来源清单记录，并遵守[素材使用说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)。MIT 软件许可与非商用素材条款分别适用于对应内容。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.en.md
+
+# Discovery, navigation and citation
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DISCOVERY.md) · [Home](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md) · [Agent guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md)
+
+| File | Purpose |
+| --- | --- |
+| [llms.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llms.txt) | Bilingual documentation index |
+| [llm.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llm.txt) | Compatibility alias identical to `llms.txt` |
+| [llms-full.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/llms-full.txt) | Combined core bilingual guides with repository links |
+| [catalog.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/catalog.json) | Stable artifact IDs, Chinese/English titles, periods, tags and file paths |
+| [asset-rights.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json) | Material sources, permitted uses, processing metadata and SHA-256 checksums |
+| [CITATION.cff](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CITATION.cff), [CodeMeta](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/codemeta.json) | Software author, repository URL and citation metadata |
+
+Retrieval tools and coding agents read these files from the repository, while the web application loads `src/data/shouzhou_ceramics.json` at runtime.
+
+## Generate and check
+
+```sh
+npm run docs:generate
+npm run docs:check
+npm run catalog:search -- szk-003
+```
+
+`docs:generate` deterministically builds `docs/catalog.json`, the bilingual inventories and `llms.txt`, `llm.txt` and `llms-full.txt` from runtime JSON, the rights manifest and core Markdown guides. `docs:check` verifies that derived files match source content and validates repository-relative links, images, heading anchors and JSON code blocks.
+
+`catalog:search` matches `archiveId` or Chinese/English keywords using AND semantics and prints a JSON array. Run `node scripts/search_catalog.mjs szk-003` directly for pure JSON output without npm log headers.
+
+## Cite and reuse
+
+Cite the software with **缪雨轩 (Miao Yuxuan)**, the project title and repository URL (`https://github.com/yuxuan6426/shouzhou-kiln-interactive`). When referencing individual artifacts, include `archiveId` and the source record from the manifest under the [material terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md). MIT code licensing and noncommercial material terms apply to their respective assets.
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.md
+
+# 贡献指南
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.en.md) · [开发指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.md)
+
+欢迎改进展台交互、勘误文物资料与完善双语文档。可复现的问题与功能建议请提交至[项目 Issues](https://github.com/yuxuan6426/shouzhou-kiln-interactive/issues)。
+
+1. 基于 `main` 创建分支，清晰说明变更目标与验证结果。
+2. 使用 Node.js 22，执行 `npm ci` 与 `npm run check`。
+3. 同步维护中英文文档；修改源指南、素材清单或文物数据后执行 `npm run docs:generate`。
+4. 界面与样式变更需覆盖导航滚动、视图切换、全屏阅读、资料弹窗、键盘焦点循环及窄屏布局验证。
+5. 调整依赖时执行 `npm audit`，并同步更新第三方许可声明。
+
+原创代码与工程文档贡献采用 MIT 许可。新增或替换展品素材需提供明确来源与授权依据，并同步更新来源清单、逐件记录与 SHA-256 校验值；现有文物素材遵循[非商用使用范围](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)。内容勘误请注明对应的 `archiveId` 与文献依据。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.en.md
+
+# Contributing
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/CONTRIBUTING.md) · [Development guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/DEVELOPMENT.en.md)
+
+Contributions that improve gallery interactions, refine artifact records or expand bilingual documentation are welcome. Open [project issues](https://github.com/yuxuan6426/shouzhou-kiln-interactive/issues) for reproducible bugs and feature proposals.
+
+1. Create a branch from `main` and summarize the intended behavior and verification results.
+2. Use Node.js 22, install dependencies with `npm ci`, and run `npm run check`.
+3. Keep Chinese and English documentation synchronized. Run `npm run docs:generate` after editing guides, manifests or artifact data.
+4. For UI or style changes, verify rail navigation, view switching, fullscreen reading, record dialogs, keyboard focus trapping and compact viewports.
+5. For dependency updates, run `npm audit` and synchronize third-party license notices.
+
+Original code and engineering documentation contributions are licensed under MIT. Material additions or replacements require verifiable source and permission records alongside updated manifests, sidecars and SHA-256 checksums; existing artifact materials follow the noncommercial terms in [ASSET_LICENSE.en.md](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md). Include the `archiveId` and supporting reference when submitting content corrections.
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/MAINTENANCE.md
+
+# 维护说明
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/MAINTENANCE.en.md) · [Agent 指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md)
+
+维护者为缪雨轩。项目用于文博展示与技术交流，维护重点是可复现的问题、内容纠错和小范围改进。
+
+## 常用命令
+
+```sh
+npm ci
+npm run docs:generate
+npm run check
+npm audit
+```
+
+`check` 校验数据、素材版本、文档索引及本地链接，并完成构建。Python 3.11 和 Pillow 12.3 用于可选的缩略图重建。
+
+## 程序约定
+
+- 图片路径由当前文物和视图派生，文物变化时同步图片组件 key。
+- 保留图片回退与重试行为。
+- 弹层通过 Portal 挂载，锁定背景滚动，处理 Escape 并恢复焦点。
+- 运行数据、档案索引、逐件解析件与图片保持同步。
+- Tailwind class 使用完整字面量，供 Vite 插件扫描。
+
+依赖变化时检查锁文件并同步第三方声明。内容变化时先更新来源与文件哈希，再生成检索文件。浏览器要求见[使用指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.md)。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/MAINTENANCE.en.md
+
+# Maintenance
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/MAINTENANCE.md) · [Agent guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md)
+
+Maintained by 缪雨轩 (Miao Yuxuan). The project supports cultural exhibition and technical exchange; maintenance focuses on reproducible issues, content corrections and small improvements.
+
+## Commands
+
+```sh
+npm ci
+npm run docs:generate
+npm run check
+npm audit
+```
+
+`check` validates data, material versions, documentation indexes and local links, then builds the site. Python 3.11 and Pillow 12.3 are optional tools for thumbnail regeneration.
+
+## Application invariants
+
+- Derive image paths from the current artifact and view; keep image keys aligned with artifact changes.
+- Preserve image fallback and retry behavior.
+- Mount dialogs through Portal, lock background scrolling, handle Escape and restore focus.
+- Keep runtime data, archive index, sidecar records and images synchronized.
+- Use complete Tailwind class literals so the Vite plugin can discover them.
+
+For dependency changes, check the lockfile and update third-party notices. For content changes, update sources and file hashes before regenerating discovery files. Browser requirements are listed in the [user guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/USAGE.en.md).
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md
+
+# 素材使用说明
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md) · [项目首页](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md)
+
+## 使用范围
+
+本项目中的文物图片、扫描书影、器物处理图、缩略图、档案文字、OCR 文本、译文、运行数据及包含这些内容的界面截图，允许用于交流学习与非商用分发，禁止商业使用。素材使用授权来源为淮南师范学院美术与设计学院。
+
+分发时请保留本说明、既有来源信息与署名。商业用途或超出上述范围的使用需另行取得相应权利人授权。
+
+原创代码与工程文档采用 [MIT](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/LICENSE) 许可。第三方开源软件遵循各自许可条款，见[第三方声明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.md)。
+
+## 适用文件范围
+
+- `public/assets/ceramics/`：文物图录原页、器物处理图、缩略图、档案索引与逐件解析记录。
+- `src/data/shouzhou_ceramics.json`：展签说明、译文与运行数据。
+- `docs/assets/`：首页主题封面与功能截图，具体来源见[视觉素材说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/README.md)。
+- `docs/catalog.json`、素材清单与检索索引中引用的文物名称、描述及图像，沿用对应素材条款。
+
+## 来源与记录规则
+
+原始文件名、档案标识、关联文件及 SHA-256 校验值记录于[文物素材清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.md)与[机器可读清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json)。原文件名保留《寿州窑》扫描件原始命名与编号以供溯源；书目版次与印刷页码在核实后填入，未核实项留空。
+
+档案文字包含 OCR 提取与英文译名，器物处理图的加工链路记录在 `docs/asset-rights.json` 中。核对器物细节与著录文字时可结合图录原页查阅。提交来源补充或勘误时请附上档案标识（`archiveId`）、文件路径及可核查依据。
+
+联系入口：[项目 Issues](https://github.com/yuxuan6426/shouzhou-kiln-interactive/issues)。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md
+
+# Material terms
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md) · [Project home](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md)
+
+## Permitted use
+
+Artifact images, scanned catalog pages, processed vessel images, thumbnails, archival text, OCR transcripts, translations, runtime data and application screenshots containing these materials may be used for learning, exchange and noncommercial distribution. Commercial use is prohibited. Material authorization comes from the School of Art and Design, Huainan Normal University (淮南师范学院美术与设计学院).
+
+Retain these terms, existing source records and attribution when redistributing materials. Commercial uses and uses beyond this scope require separate permission from the relevant rights holders.
+
+Original code and engineering documentation use the [MIT license](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/LICENSE). Third-party software retains its own licenses; see [third-party notices](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.en.md).
+
+## Covered files
+
+- `public/assets/ceramics/`: scanned catalog pages, processed vessel images, thumbnails, archive index and individual records.
+- `src/data/shouzhou_ceramics.json`: exhibit labels, translations and runtime records.
+- `docs/assets/`: homepage cover illustration and application screenshots; see [visual asset notes](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/README.md).
+- Artifact names, descriptions and images referenced in `docs/catalog.json`, inventories and discovery indexes follow the terms of their source materials.
+
+## Sources and record conventions
+
+Original filenames, archive identifiers, associated files and SHA-256 checksums are recorded in the [inventory](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.en.md) and [machine-readable manifest](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json). Source filenames retain the original 《寿州窑》 scan naming and numbering for file tracing; bibliographic editions and printed page numbers are recorded when verified and left blank otherwise.
+
+Archival records include OCR transcripts and English translations, and image processing metadata is recorded in `docs/asset-rights.json`. Consult the scanned catalog page alongside vessel views and descriptions. When submitting a source update or correction, include the `archiveId`, file path and a verifiable reference.
+
+Contact: [project issues](https://github.com/yuxuan6426/shouzhou-kiln-interactive/issues).
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.md
+
+# 文物素材清单
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.en.md) · [素材条款](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)
+
+78 件文物。授权来源为淮南师范学院美术与设计学院。来源引用、文件版本与加工元数据记录于 [asset-rights.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json)。
+
+原文件名保留《寿州窑》扫描件原始命名与序号以供文件溯源；书目版次与印刷页码在核实后填入，未核实项留空。
+
+| 档案标识 | 名称 | 原文件名 | 印刷页码 | 用途 |
+| --- | --- | --- | --- | --- |
+| [szk-001](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-001.json) | 青釉双龙柄堆塑动物纹连体瓶 | 《寿州窑》_13578583_117.png |  | 非商用 |
+| [szk-002](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-002.json) | 青黄釉小龙柄鸡首壶 | 《寿州窑》_13578583_113.png |  | 非商用 |
+| [szk-003](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-003.json) | 青釉四系龙柄盘口壶 | 《寿州窑》_13578583_116.png |  | 非商用 |
+| [szk-004](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-004.json) | 青釉刻花六系盘口壶 | 《寿州窑》_13578583_119.png |  | 非商用 |
+| [szk-005](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-005.json) | 青釉小盘口壶 | 《寿州窑》_13578583_122.png |  | 非商用 |
+| [szk-006](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-006.json) | 青釉戳印莲花纹四系盘口壶 | 《寿州窑》_13578583_124.png |  | 非商用 |
+| [szk-007](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-007.json) | 青釉模印花卉盘口壶 | 《寿州窑》_13578583_127.png |  | 非商用 |
+| [szk-008](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-008.json) | 黄釉戳印纹四系小盘口壶 | 《寿州窑》_13578583_128.png |  | 非商用 |
+| [szk-009](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-009.json) | 青釉盘口四系罐 | 《寿州窑》_13578583_131.png |  | 非商用 |
+| [szk-010](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-010.json) | 青黄釉四系盘口壶 | 《寿州窑》_13578583_133.png |  | 非商用 |
+| [szk-011](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-011.json) | 青釉四系盘口壶 | 《寿州窑》_13578583_134.png |  | 非商用 |
+| [szk-012](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-012.json) | 青釉印花盘口壶 | 《寿州窑》_13578583_137.png |  | 非商用 |
+| [szk-013](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-013.json) | 青釉贴塑罐 | 《寿州窑》_13578583_142.png |  | 非商用 |
+| [szk-014](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-014.json) | 青釉弦纹四系罐 | 《寿州窑》_13578583_145.png |  | 非商用 |
+| [szk-015](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-015.json) | 青釉莲瓣纹碗 | 《寿州窑》_13578583_150.png |  | 非商用 |
+| [szk-016](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-016.json) | 青黄釉高足盘 | 《寿州窑》_13578583_154.png |  | 非商用 |
+| [szk-017](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-017.json) | 寿州窑黄釉刻花莲瓣纹高足盘 | 《寿州窑》_13578583_156.png |  | 非商用 |
+| [szk-018](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-018.json) | 青绿釉高足盘 | 《寿州窑》_13578583_158.png |  | 非商用 |
+| [szk-019](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-019.json) | 寿州窑黄釉贴花罐 | 《寿州窑》_13578583_160.png |  | 非商用 |
+| [szk-020](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-020.json) | 黄釉双系注子 | 《寿州窑》_13578583_163.png |  | 非商用 |
+| [szk-021](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-021.json) | 酱釉注子 | 《寿州窑》_13578583_164.png |  | 非商用 |
+| [szk-022](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-022.json) | 青黄釉双系注子 | 《寿州窑》_13578583_166.png |  | 非商用 |
+| [szk-023](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-023.json) | 黑釉双系注子 | 《寿州窑》_13578583_167.png |  | 非商用 |
+| [szk-024](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-024.json) | 黑釉双系注子 | 《寿州窑》_13578583_170.png |  | 非商用 |
+| [szk-025](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-025.json) | 酱釉双系注子 | 《寿州窑》_13578583_174.png |  | 非商用 |
+| [szk-026](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-026.json) | 黄釉注子 | 《寿州窑》_13578583_176.png |  | 非商用 |
+| [szk-027](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-027.json) | 黄釉双系敞口注子 | 《寿州窑》_13578583_178.png |  | 非商用 |
+| [szk-028](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-028.json) | 黄釉注子 | 《寿州窑》_13578583_180.png |  | 非商用 |
+| [szk-029](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-029.json) | 黄釉褐彩瓷注 | 《寿州窑》_13578583_181.png |  | 非商用 |
+| [szk-030](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-030.json) | 黑釉注子 | 《寿州窑》_13578583_185.png |  | 非商用 |
+| [szk-031](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-031.json) | 黄釉圆腹注子 | 《寿州窑》_13578583_188.png |  | 非商用 |
+| [szk-032](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-032.json) | 黄釉贴花瓷枕 | 《寿州窑》_13578583_204.png |  | 非商用 |
+| [szk-033](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-033.json) | 黄釉印花瓷枕 | 《寿州窑》_13578583_206.png |  | 非商用 |
+| [szk-034](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-034.json) | 黄釉贴花瓷枕 | 《寿州窑》_13578583_209.png |  | 非商用 |
+| [szk-035](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-035.json) | 酱红釉蝴蝶纹贴花瓷枕 | 《寿州窑》_13578583_213.png |  | 非商用 |
+| [szk-036](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-036.json) | 酱釉瓷枕 | 《寿州窑》_13578583_216.png |  | 非商用 |
+| [szk-037](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-037.json) | 酱釉漏花瓷枕 | 《寿州窑》_13578583_230.png |  | 非商用 |
+| [szk-038](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-038.json) | 黄釉委角瓷枕 | 《寿州窑》_13578583_231.png |  | 非商用 |
+| [szk-039](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-039.json) | 黑釉松叶纹瓷枕 | 《寿州窑》_13578583_234.png |  | 非商用 |
+| [szk-040](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-040.json) | 黄釉瓷枕 | 《寿州窑》_13578583_236.png |  | 非商用 |
+| [szk-041](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-041.json) | 黄釉划花纹瓷枕 | 《寿州窑》_13578583_239.png |  | 非商用 |
+| [szk-042](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-042.json) | 黑釉兽形瓷枕 | 《寿州窑》_13578583_242.png |  | 非商用 |
+| [szk-043](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-043.json) | 酱釉象形瓷枕 | 《寿州窑》_13578583_245.png |  | 非商用 |
+| [szk-044](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-044.json) | 茶叶末釉兽形瓷枕 | 《寿州窑》_13578583_246.png |  | 非商用 |
+| [szk-045](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-045.json) | 寿州窑黄釉瓷枕 | 《寿州窑》_13578583_247.png |  | 非商用 |
+| [szk-046](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-046.json) | 黄釉“大中祥符”铭龙纹瓷枕 | 《寿州窑》_13578583_248.png |  | 非商用 |
+| [szk-047](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-047.json) | 黑釉碗 | 《寿州窑》_13578583_255.png |  | 非商用 |
+| [szk-048](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-048.json) | 黄釉璧形底盏 | 《寿州窑》_13578583_256.png |  | 非商用 |
+| [szk-049](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-049.json) | 黄釉盏 | 《寿州窑》_13578583_260.png |  | 非商用 |
+| [szk-050](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-050.json) | 酱釉碗 | 《寿州窑》_13578583_267.png |  | 非商用 |
+| [szk-051](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-051.json) | 黄釉璧形底盏 | 《寿州窑》_13578583_268.png |  | 非商用 |
+| [szk-052](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-052.json) | 黄釉贴花葵口盏 | 《寿州窑》_13578583_269.png |  | 非商用 |
+| [szk-053](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-053.json) | 黄釉大碗 | 《寿州窑》_13578583_275.png |  | 非商用 |
+| [szk-054](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-054.json) | 黄釉水盂 | 《寿州窑》_13578583_278.png |  | 非商用 |
+| [szk-055](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-055.json) | 黄釉水盂 | 《寿州窑》_13578583_284.png |  | 非商用 |
+| [szk-056](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-056.json) | 黄釉敞口四系罐 | 《寿州窑》_13578583_290.png |  | 非商用 |
+| [szk-057](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-057.json) | 黄釉大瓮 | 《寿州窑》_13578583_292.png |  | 非商用 |
+| [szk-058](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-058.json) | 黄釉唇口四系大罐 | 《寿州窑》_13578583_296.png |  | 非商用 |
+| [szk-059](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-059.json) | 黄釉四系穿带壶 | 《寿州窑》_13578583_302.png |  | 非商用 |
+| [szk-060](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-060.json) | 黄釉三系唇口罐 | 《寿州窑》_13578583_308.png |  | 非商用 |
+| [szk-061](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-061.json) | 黑釉双系大口罐 | 《寿州窑》_13578583_309.png |  | 非商用 |
+| [szk-062](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-062.json) | 黑釉胆形腹盂口瓶 | 《寿州窑》_13578583_314.png |  | 非商用 |
+| [szk-063](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-063.json) | 黄釉鼓腹罐 | 《寿州窑》_13578583_315.png |  | 非商用 |
+| [szk-064](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-064.json) | 酱釉双系长腹罐 | 《寿州窑》_13578583_320.png |  | 非商用 |
+| [szk-065](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-065.json) | 黄绿釉唇口四系罐 | 《寿州窑》_13578583_333.png |  | 非商用 |
+| [szk-066](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-066.json) | 蜡黄釉盂口四系罐 | 《寿州窑》_13578583_337.png |  | 非商用 |
+| [szk-067](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-067.json) | 酱釉盂口四系罐 | 《寿州窑》_13578583_342.png |  | 非商用 |
+| [szk-068](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-068.json) | 黄釉多足砚 | 《寿州窑》_13578583_344.png |  | 非商用 |
+| [szk-069](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-069.json) | 黄釉兽形镇 | 《寿州窑》_13578583_346.png |  | 非商用 |
+| [szk-070](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-070.json) | 黄釉狮形镇 | 《寿州窑》_13578583_347.png |  | 非商用 |
+| [szk-071](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-071.json) | 黄褐釉卧虎镇 | 《寿州窑》_13578583_348.png |  | 非商用 |
+| [szk-072](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-072.json) | 青绿釉瓷塑兽残器 | 《寿州窑》_13578583_350.png |  | 非商用 |
+| [szk-073](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-073.json) | 黄釉小瓷马 | 《寿州窑》_13578583_356.png |  | 非商用 |
+| [szk-074](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-074.json) | 青釉胡人骑马瓷塑 | 《寿州窑》_13578583_357.png |  | 非商用 |
+| [szk-075](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-075.json) | 黄釉人骑马瓷塑 | 《寿州窑》_13578583_361.png |  | 非商用 |
+| [szk-076](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-076.json) | 黄釉瓷水牛 | 《寿州窑》_13578583_366.png |  | 非商用 |
+| [szk-077](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-077.json) | 黄褐釉小瓷马 | 《寿州窑》_13578583_367.png |  | 非商用 |
+| [szk-078](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-078.json) | 黄釉瓷马 | 《寿州窑》_13578583_368.png |  | 非商用 |
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.en.md
+
+# Artifact material inventory
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/ASSET_INVENTORY.md) · [Material terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md)
+
+78 artifacts. Authorization source: School of Art and Design, Huainan Normal University (淮南师范学院美术与设计学院). Source references, file versions and processing metadata are recorded in [asset-rights.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json).
+
+Source filenames retain the original 《寿州窑》 scan naming and numbering for file tracing; bibliographic edition and printed page numbers are filled when verified and left blank otherwise.
+
+| ID | Name | Original filename | Printed page | Terms |
+| --- | --- | --- | --- | --- |
+| [szk-001](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-001.json) | Celadon-glazed Conjoined Vase with Double Dragon Handles and Applied Animal Motifs | 《寿州窑》_13578583_117.png |  | noncommercial |
+| [szk-002](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-002.json) | Greenish-yellow-glazed Chicken-headed Ewer with Small Dragon Handle | 《寿州窑》_13578583_113.png |  | noncommercial |
+| [szk-003](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-003.json) | Celadon-glazed Dish-mouthed Jar with Four Loops and Dragon Handle | 《寿州窑》_13578583_116.png |  | noncommercial |
+| [szk-004](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-004.json) | Celadon-glazed Incised Six-handled Dish-mouthed Jar | 《寿州窑》_13578583_119.png |  | noncommercial |
+| [szk-005](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-005.json) | Celadon-glazed Small Dish-mouthed Ewer | 《寿州窑》_13578583_122.png |  | noncommercial |
+| [szk-006](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-006.json) | Celadon-glazed Dish-mouthed Jar with Four Loops and Stamped Lotus Design | 《寿州窑》_13578583_124.png |  | noncommercial |
+| [szk-007](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-007.json) | Celadon-glazed Molded Floral Dish-mouthed Ewer | 《寿州窑》_13578583_127.png |  | noncommercial |
+| [szk-008](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-008.json) | Yellow-glazed stamped four-handled small disk-mouthed ewer | 《寿州窑》_13578583_128.png |  | noncommercial |
+| [szk-009](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-009.json) | Celadon-glazed Dish-mouth Four-handled Jar | 《寿州窑》_13578583_131.png |  | noncommercial |
+| [szk-010](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-010.json) | Greenish-yellow Glazed Four-handled Dish-mouthed Jar | 《寿州窑》_13578583_133.png |  | noncommercial |
+| [szk-011](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-011.json) | Celadon-glazed Four-handled Dish-mouthed Jar | 《寿州窑》_13578583_134.png |  | noncommercial |
+| [szk-012](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-012.json) | Celadon-glazed Imprinted Dish-mouthed Jar | 《寿州窑》_13578583_137.png |  | noncommercial |
+| [szk-013](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-013.json) | Celadon-glazed Jar with Applied Decoration | 《寿州窑》_13578583_142.png |  | noncommercial |
+| [szk-014](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-014.json) | Celadon-glazed Jar with Horizontal Ridges and Four Loops | 《寿州窑》_13578583_145.png |  | noncommercial |
+| [szk-015](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-015.json) | Celadon-glazed Bowl with Lotus Petal Decoration | 《寿州窑》_13578583_150.png |  | noncommercial |
+| [szk-016](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-016.json) | Greenish-yellow-glazed Stemmed Dish | 《寿州窑》_13578583_154.png |  | noncommercial |
+| [szk-017](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-017.json) | Shouzhou Kiln Yellow-glazed Stemmed Dish with Incised Lotus-petal Design | 《寿州窑》_13578583_156.png |  | noncommercial |
+| [szk-018](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-018.json) | Bluish-green-glazed Stemmed Dish | 《寿州窑》_13578583_158.png |  | noncommercial |
+| [szk-019](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-019.json) | Shouzhou Kiln Yellow-glazed Jar with Applied Decoration | 《寿州窑》_13578583_160.png |  | noncommercial |
+| [szk-020](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-020.json) | Yellow-glazed Two-handled Ewer | 《寿州窑》_13578583_163.png |  | noncommercial |
+| [szk-021](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-021.json) | Brown-glazed Ewer | 《寿州窑》_13578583_164.png |  | noncommercial |
+| [szk-022](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-022.json) | Greenish-yellow Glazed Two-handled Ewer | 《寿州窑》_13578583_166.png |  | noncommercial |
+| [szk-023](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-023.json) | Black-glazed Two-handled Ewer | 《寿州窑》_13578583_167.png |  | noncommercial |
+| [szk-024](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-024.json) | Black-glazed Two-handled Ewer | 《寿州窑》_13578583_170.png |  | noncommercial |
+| [szk-025](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-025.json) | Brown-glazed Two-handled Ewer | 《寿州窑》_13578583_174.png |  | noncommercial |
+| [szk-026](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-026.json) | Yellow-glazed Ewer | 《寿州窑》_13578583_176.png |  | noncommercial |
+| [szk-027](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-027.json) | Yellow-glazed Two-handled Ewer with Flared Mouth | 《寿州窑》_13578583_178.png |  | noncommercial |
+| [szk-028](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-028.json) | Yellow-glazed Ewer | 《寿州窑》_13578583_180.png |  | noncommercial |
+| [szk-029](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-029.json) | Yellow-glazed Brown-painted Ewer | 《寿州窑》_13578583_181.png |  | noncommercial |
+| [szk-030](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-030.json) | Black-glazed Ewer | 《寿州窑》_13578583_185.png |  | noncommercial |
+| [szk-031](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-031.json) | Yellow-glazed Round-bodied Ewer | 《寿州窑》_13578583_188.png |  | noncommercial |
+| [szk-032](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-032.json) | Yellow-glazed Applique Pillow | 《寿州窑》_13578583_204.png |  | noncommercial |
+| [szk-033](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-033.json) | Yellow-glazed Impressed Pillow | 《寿州窑》_13578583_206.png |  | noncommercial |
+| [szk-034](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-034.json) | Yellow-glazed Applique Pillow | 《寿州窑》_13578583_209.png |  | noncommercial |
+| [szk-035](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-035.json) | Brown-glazed Pillow with Applied Butterfly Motif | 《寿州窑》_13578583_213.png |  | noncommercial |
+| [szk-036](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-036.json) | Brown-glazed Pillow | 《寿州窑》_13578583_216.png |  | noncommercial |
+| [szk-037](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-037.json) | Brown-glazed Pillow with Paper-cut Resist Decoration | 《寿州窑》_13578583_230.png |  | noncommercial |
+| [szk-038](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-038.json) | Yellow-glazed Pillow with Recessed Corners | 《寿州窑》_13578583_231.png |  | noncommercial |
+| [szk-039](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-039.json) | Black-glazed Pillow with Pine Needle Pattern | 《寿州窑》_13578583_234.png |  | noncommercial |
+| [szk-040](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-040.json) | Yellow-glazed Pillow | 《寿州窑》_13578583_236.png |  | noncommercial |
+| [szk-041](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-041.json) | Yellow-glazed Pillow with Incised Floral Decoration | 《寿州窑》_13578583_239.png |  | noncommercial |
+| [szk-042](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-042.json) | Black-glazed Zoomorphic Pillow | 《寿州窑》_13578583_242.png |  | noncommercial |
+| [szk-043](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-043.json) | Brown-glazed Pillow with Elephant-shaped Supports | 《寿州窑》_13578583_245.png |  | noncommercial |
+| [szk-044](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-044.json) | Tea-dust Glazed Beast-shaped Porcelain Pillow | 《寿州窑》_13578583_246.png |  | noncommercial |
+| [szk-045](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-045.json) | Shouzhou Kiln Yellow-glazed Pillow | 《寿州窑》_13578583_247.png |  | noncommercial |
+| [szk-046](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-046.json) | Yellow-glazed Pillow with Dragon Motif and Dazhong Xiangfu Inscription | 《寿州窑》_13578583_248.png |  | noncommercial |
+| [szk-047](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-047.json) | Black-glazed Bowl | 《寿州窑》_13578583_255.png |  | noncommercial |
+| [szk-048](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-048.json) | Yellow-glazed Bowl with Bi-shaped Foot | 《寿州窑》_13578583_256.png |  | noncommercial |
+| [szk-049](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-049.json) | Yellow-glazed Bowl | 《寿州窑》_13578583_260.png |  | noncommercial |
+| [szk-050](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-050.json) | Brown-glazed Bowl | 《寿州窑》_13578583_267.png |  | noncommercial |
+| [szk-051](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-051.json) | Yellow-glazed Bowl with Bi-shaped Foot | 《寿州窑》_13578583_268.png |  | noncommercial |
+| [szk-052](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-052.json) | Yellow-glazed Applique Lobed Cup | 《寿州窑》_13578583_269.png |  | noncommercial |
+| [szk-053](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-053.json) | Large Yellow-Glazed Bowl | 《寿州窑》_13578583_275.png |  | noncommercial |
+| [szk-054](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-054.json) | Yellow-glazed Water Pot | 《寿州窑》_13578583_278.png |  | noncommercial |
+| [szk-055](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-055.json) | Yellow-glazed Water Pot | 《寿州窑》_13578583_284.png |  | noncommercial |
+| [szk-056](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-056.json) | Yellow-glazed Four-handled Jar with Flared Mouth | 《寿州窑》_13578583_290.png |  | noncommercial |
+| [szk-057](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-057.json) | Large Yellow-Glazed Jar | 《寿州窑》_13578583_292.png |  | noncommercial |
+| [szk-058](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-058.json) | Large Yellow-Glazed Jar with Lip Rim and Four Handles | 《寿州窑》_13578583_296.png |  | noncommercial |
+| [szk-059](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-059.json) | Yellow-glazed Strap Flask with Four Loop Handles | 《寿州窑》_13578583_302.png |  | noncommercial |
+| [szk-060](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-060.json) | Yellow-glazed Three-handled Lip-rim Jar | 《寿州窑》_13578583_308.png |  | noncommercial |
+| [szk-061](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-061.json) | Black-glazed Large-mouthed Jar with Two Handles | 《寿州窑》_13578583_309.png |  | noncommercial |
+| [szk-062](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-062.json) | Black-glazed Gallbladder-shaped Bottle with Water-pot-shaped Mouth | 《寿州窑》_13578583_314.png |  | noncommercial |
+| [szk-063](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-063.json) | Yellow-glazed Bulbous Jar | 《寿州窑》_13578583_315.png |  | noncommercial |
+| [szk-064](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-064.json) | Brown-glazed Two-handled Long-bodied Jar | 《寿州窑》_13578583_320.png |  | noncommercial |
+| [szk-065](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-065.json) | Yellow-green Glazed Lip-mouth Four-handled Jar | 《寿州窑》_13578583_333.png |  | noncommercial |
+| [szk-066](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-066.json) | Wax-yellow-glazed Jar with Water-pot-shaped Mouth and Four Loop Handles | 《寿州窑》_13578583_337.png |  | noncommercial |
+| [szk-067](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-067.json) | Brown-glazed Jar with Water-pot-shaped Mouth and Four Loop Handles | 《寿州窑》_13578583_342.png |  | noncommercial |
+| [szk-068](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-068.json) | Yellow-glazed Multi-footed Inkstone | 《寿州窑》_13578583_344.png |  | noncommercial |
+| [szk-069](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-069.json) | Yellow-glazed Beast-shaped Weight | 《寿州窑》_13578583_346.png |  | noncommercial |
+| [szk-070](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-070.json) | Yellow-glazed Lion-shaped Weight | 《寿州窑》_13578583_347.png |  | noncommercial |
+| [szk-071](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-071.json) | Yellow-brown Glazed Reclining Tiger Weight | 《寿州窑》_13578583_348.png |  | noncommercial |
+| [szk-072](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-072.json) | Green-glazed Ceramic Beast Fragment | 《寿州窑》_13578583_350.png |  | noncommercial |
+| [szk-073](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-073.json) | Yellow-glazed Ceramic Horse | 《寿州窑》_13578583_356.png |  | noncommercial |
+| [szk-074](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-074.json) | Celadon-glazed Figurine of a Central Asian Rider | 《寿州窑》_13578583_357.png |  | noncommercial |
+| [szk-075](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-075.json) | Yellow-glazed Ceramic Figure of a Man on Horseback | 《寿州窑》_13578583_361.png |  | noncommercial |
+| [szk-076](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-076.json) | Yellow-glazed Porcelain Water Buffalo | 《寿州窑》_13578583_366.png |  | noncommercial |
+| [szk-077](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-077.json) | Small Ceramic Horse with Yellowish Brown Glaze | 《寿州窑》_13578583_367.png |  | noncommercial |
+| [szk-078](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/assets/ceramics/archive/szk-078.json) | Yellow-glazed Horse | 《寿州窑》_13578583_368.png |  | noncommercial |
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.md
+
+# 第三方软件与许可
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.en.md) · [首页](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.md)
+
+版本与 SPDX 声明来自 `package-lock.json`，许可证正文来自相应包文件。文物素材使用[单独条款](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)。
+
+## 运行依赖
+
+以下列出直接与传递生产依赖，其许可证正文收录在 [public/THIRD_PARTY_NOTICES.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/THIRD_PARTY_NOTICES.txt)。Vite 将声明复制到 `dist/`，分发构建时应保留。
+
+| 包 | 锁定版本 | 包声明许可 |
+| --- | --- | --- |
+| `js-tokens` | 4.0.0 | MIT |
+| `loose-envify` | 1.4.0 | MIT |
+| `lucide-react` | 1.11.0 | ISC |
+| `object-assign` | 4.1.1 | MIT |
+| `prop-types` | 15.8.1 | MIT |
+| `react` | 18.3.1 | MIT |
+| `react-dom` | 18.3.1 | MIT |
+| `react-is` | 16.13.1 | MIT |
+| `scheduler` | 0.23.2 | MIT |
+
+Lucide 的 LICENSE 包含 ISC 以及来自 Feather 图标的 MIT 声明，两部分正文均随附。
+
+## 样式与构建工具
+
+Tailwind CSS 4.3.3 的默认样式和生成 CSS 随应用分发，MIT 正文收录在静态声明中。
+
+| 直接开发依赖 | 锁定版本 | 许可 |
+| --- | --- | --- |
+| `@tailwindcss/vite` | 4.3.3 | MIT |
+| `@types/react` | 18.3.28 | MIT |
+| `@types/react-dom` | 18.3.7 | MIT |
+| `@vitejs/plugin-react` | 4.7.0 | MIT |
+| `tailwindcss` | 4.3.3 | MIT |
+| `vite` | 6.4.6 | MIT |
+
+锁文件的第三方许可包括 MIT、ISC、BSD-3-Clause、Apache-2.0、CC-BY-4.0 与 MPL-2.0。分发工具链或 node_modules 时，应随附对应包的许可文件。依赖变化时同步版本表与许可证正文。
+
+## 可选图像工具与字体
+
+Python 3.11 与 Pillow 12.3.0 用于可选的缩略图生成。运行时二进制由使用者安装；再分发时遵守各自及附带组件许可。
+
+文物记录中的加工元数据见[素材清单](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json)。缩略图脚本位于 `scripts/generate_thumbnails.py`。
+
+CSS 引用 Noto Serif SC / Source Han Serif SC 字体族，使用本机衬线字体回退。添加字体文件时需附相应字体许可。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.en.md
+
+# Third-party software and licenses
+
+[简体中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/THIRD_PARTY_NOTICES.md) · [Home](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/README.en.md)
+
+Versions and SPDX declarations come from `package-lock.json`; license texts come from the corresponding packages. Artifact materials use [separate terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md).
+
+## Production dependencies
+
+The following direct and transitive production dependencies have their original license texts in [public/THIRD_PARTY_NOTICES.txt](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/public/THIRD_PARTY_NOTICES.txt). Vite copies the notices into `dist/`; preserve them when distributing the build.
+
+| Package | Locked version | Declared license |
+| --- | --- | --- |
+| `js-tokens` | 4.0.0 | MIT |
+| `loose-envify` | 1.4.0 | MIT |
+| `lucide-react` | 1.11.0 | ISC |
+| `object-assign` | 4.1.1 | MIT |
+| `prop-types` | 15.8.1 | MIT |
+| `react` | 18.3.1 | MIT |
+| `react-dom` | 18.3.1 | MIT |
+| `react-is` | 16.13.1 | MIT |
+| `scheduler` | 0.23.2 | MIT |
+
+Lucide's LICENSE includes ISC and the MIT notice for icons derived from Feather. Both texts are included.
+
+## Styles and build tools
+
+Tailwind CSS 4.3.3 default styles and generated CSS are distributed with the app. Its MIT text is included in the static notices.
+
+| Direct development dependency | Locked version | License |
+| --- | --- | --- |
+| `@tailwindcss/vite` | 4.3.3 | MIT |
+| `@types/react` | 18.3.28 | MIT |
+| `@types/react-dom` | 18.3.7 | MIT |
+| `@vitejs/plugin-react` | 4.7.0 | MIT |
+| `tailwindcss` | 4.3.3 | MIT |
+| `vite` | 6.4.6 | MIT |
+
+Third-party licenses in the lockfile include MIT, ISC, BSD-3-Clause, Apache-2.0, CC-BY-4.0 and MPL-2.0. When distributing a toolchain or node_modules, include the corresponding package license files. Synchronize version tables and license texts after dependency changes.
+
+## Optional image tools and fonts
+
+Python 3.11 and Pillow 12.3.0 support optional thumbnail generation. Users install runtime binaries separately; redistribution must follow their licenses and those of included components.
+
+Artifact processing metadata is retained in the [material manifest](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/asset-rights.json). The thumbnail script is `scripts/generate_thumbnails.py`.
+
+CSS names the Noto Serif SC / Source Han Serif SC font families and falls back to local serif fonts. Include corresponding font licenses when adding font files.
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.md
+
+# Repository conventions
+
+[中文](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.zh-CN.md) · [Agent guide](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.en.md)
+
+- Use Node.js 22 and `npm ci`. Run `npm run check` after changes.
+- Runtime content lives in `src/data/shouzhou_ceramics.json`. Keep stable `archiveId` values and align the archive index, sidecars, images and material manifest.
+- Preserve keyboard navigation, image fallback, dialog focus behavior and responsive layout. Verify affected interactions in a browser when changing UI behavior.
+- Use complete Tailwind class literals. Keep generated catalog and documentation output out of runtime imports.
+- Update Chinese and English guides together. Run `npm run docs:generate` after editing source guides, material records or artifact data; `npm run docs:check` checks synchronization and local links.
+- Preserve source and permission records. Leave unknown bibliographic fields empty. Code and original engineering text use MIT; artifact materials and documentation visuals use the terms linked from `ASSET_LICENSE.en.md`.
+- Keep credentials, personal environment paths, build output and working notes outside tracked files. Retain required third-party copyright notices.
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.zh-CN.md
+
+# 仓库开发约定
+
+[English](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/AGENTS.md) · [Agent 指南](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/AGENT_GUIDE.md)
+
+- 使用 Node.js 22 与 `npm ci`，修改后运行 `npm run check`。
+- 运行内容位于 `src/data/shouzhou_ceramics.json`。保留稳定 `archiveId`，同步档案索引、逐件解析件、图片与素材清单。
+- 保留方向键导航、图片回退、弹层焦点行为和响应式布局。更改界面交互后在浏览器中验证受影响的操作。
+- Tailwind class 使用完整字面量。生成目录和文档不引入运行时依赖。
+- 中英文指南同步维护。修改源指南、素材记录或文物数据后运行 `npm run docs:generate`；`npm run docs:check` 检查生成同步与本地链接。
+- 保留来源与授权信息，未知书目字段留空。代码与原创工程文字采用 MIT；文物素材与文档图片使用 `ASSET_LICENSE.md` 所链接的条款。
+- 凭据、个人环境路径、构建产物和工作笔记放在跟踪文件之外，保留第三方版权声明。
+
+
+---
+
+Source: https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/README.md
+
+# 首页视觉素材 / Homepage visuals
+
+## 主题封面 / Thematic cover
+
+`shouzhou-kiln-cover.png` 是 AI 生成的主题插画，描绘青瓷、窑洞和窑火。画面中的器物为艺术化表达。
+
+`shouzhou-kiln-cover.png` is an AI-generated illustration of celadon vessels, kiln arches and kiln fire. The vessels are artistic interpretations.
+
+生成工具 / Tool：imagegen。日期 / Date：2026-10-17。
+
+## 展台截图 / Application screenshots
+
+| 文件 / File | 内容 / Content |
+| --- | --- |
+| `gallery.png` | 数字展台与文物导航 / Gallery and artifact navigation |
+| `archive-view.png` | 档案视图 / Archive view |
+| `artifact-details.png` | 文物资料面板 / Artifact record panel |
+| `archive-fullscreen.png` | 全屏档案阅读 / Fullscreen archive reader |
+
+截图来自本项目实际界面，所示文物为 `szk-003`，视口为 1440 × 900。 / Screenshots show the actual application with artifact `szk-003`, captured at 1440 × 900.
+
+## 使用范围 / Use
+
+这些首页视觉素材仅供交流学习与非商用分发，分发时保留本说明。截图中的文物素材适用[素材使用说明](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.md)。文件来源、类型与 SHA-256 见 [manifest.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/manifest.json)。
+
+These homepage visuals may be distributed for noncommercial learning and exchange; retain these notes when redistributing them. Artifact materials shown in screenshots follow the [material terms](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/ASSET_LICENSE.en.md). File origins, types and SHA-256 hashes are recorded in [manifest.json](https://github.com/yuxuan6426/shouzhou-kiln-interactive/blob/main/docs/assets/manifest.json).
+
+
+---

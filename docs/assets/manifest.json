@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "terms": "README.md",
+  "files": [
+    {
+      "path": "archive-fullscreen.png",
+      "kind": "application-screenshot",
+      "createdOn": "2026-12-02",
+      "source": "local-application/szk-003",
+      "usage": "noncommercial-learning-and-exchange",
+      "sha256": "756a1c4aa8264e3fe3982d2b0516d13a4cbd45c8c8d2adbd7b10b120ae3ff3d6"
+    },
+    {
+      "path": "archive-view.png",
+      "kind": "application-screenshot",
+      "createdOn": "2026-12-02",
+      "source": "local-application/szk-003",
+      "usage": "noncommercial-learning-and-exchange",
+      "sha256": "7603be01f936737ab278568a8b5ea6879e4b7683a6fd019e1889d9ffcf3b512e"
+    },
+    {
+      "path": "artifact-details.png",
+      "kind": "application-screenshot",
+      "createdOn": "2026-12-02",
+      "source": "local-application/szk-003",
+      "usage": "noncommercial-learning-and-exchange",
+      "sha256": "9314ce9cc75df2d5fda84959169775211b08006971d4f41417d5c5856c449767"
+    },
+    {
+      "path": "gallery.png",
+      "kind": "application-screenshot",
+      "createdOn": "2026-12-02",
+      "source": "local-application/szk-003",
+      "usage": "noncommercial-learning-and-exchange",
+      "sha256": "d5b1e745c963afc3f95d336fb2e28f6750d56843bb723d2d6a7dcbc049597cc9"
+    },
+    {
+      "path": "shouzhou-kiln-cover.png",
+      "kind": "generated-illustration",
+      "createdOn": "2026-10-17",
+      "source": "imagegen",
+      "usage": "noncommercial-learning-and-exchange",
+      "sha256": "2200706d08adb2f73ca964ec12911a8ade50109e2181c506d5a3977cac899b56"
+    }
+  ]
+}
