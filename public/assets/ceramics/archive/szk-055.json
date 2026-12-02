@@ -1,0 +1,38 @@
+{
+  "archiveId": "szk-055",
+  "assetSlug": "yellow-glazed-water-pot",
+  "sourceFileName": "《寿州窑》_13578583_284.png",
+  "targetBaseName": "szk-055-yellow-glazed-water-pot",
+  "titleZh": "黄釉水盂",
+  "titleEn": "Yellow-glazed Water Pot",
+  "ocrText": "黄釉水盂\n口径10.8厘米,底径6厘米,高10.3厘米\n2011年6月13日于淮南征集\n淮南市博物馆藏",
+  "catalogSummary": "黄釉水盂，口径10.8厘米，底径6厘米，高10.3厘米，2011年6月13日于淮南征集，淮南市博物馆藏。",
+  "artifactType": "water pot",
+  "dynasty": "",
+  "period": "",
+  "dimensionsRaw": "口径10.8厘米,底径6厘米,高10.3厘米",
+  "dimensionsParsed": {
+    "mouthDiameter": 10.8,
+    "baseDiameter": 6,
+    "height": 10.3,
+    "unit": "厘米"
+  },
+  "material": "陶胎",
+  "glaze": "黄釉",
+  "motifs": [
+    "素面",
+    "黄釉"
+  ],
+  "provenance": "2011年6月13日于淮南征集",
+  "institution": "淮南市博物馆",
+  "visualTags": [
+    "Shouzhou Kiln",
+    "yellow glaze",
+    "water pot",
+    "Huainan Museum",
+    "寿州窑",
+    "黄釉",
+    "水盂"
+  ],
+  "confidenceNotes": "原书未标注具体年代，朝代字段留空。"
+}

@@ -1,0 +1,38 @@
+{
+  "archiveId": "szk-045",
+  "assetSlug": "shouzhou-kiln-yellow-glazed-pillow",
+  "sourceFileName": "《寿州窑》_13578583_247.png",
+  "targetBaseName": "szk-045-shouzhou-kiln-yellow-glazed-pillow",
+  "titleZh": "寿州窑黄釉瓷枕",
+  "titleEn": "Shouzhou Kiln Yellow-glazed Pillow",
+  "ocrText": "附 宋代瓷枕\n瓷枕\n北宋（618-907年）\n枕面 15厘米×10厘米，高8厘米\n2010年1月12日征集\n淮南市博物馆藏",
+  "catalogSummary": "寿州窑黄釉瓷枕，枕面15厘米×10厘米，高8厘米，2010年1月12日征集，淮南市博物馆藏。",
+  "artifactType": "pillow",
+  "dynasty": "",
+  "period": "",
+  "dimensionsRaw": "枕面 15厘米×10厘米，高8厘米",
+  "dimensionsParsed": {
+    "length": 15,
+    "width": 10,
+    "height": 8,
+    "unit": "厘米"
+  },
+  "material": "陶瓷",
+  "glaze": "黄釉",
+  "motifs": [
+    "素面",
+    "长方形"
+  ],
+  "provenance": "2010年1月12日征集",
+  "institution": "淮南市博物馆",
+  "visualTags": [
+    "Shouzhou ware",
+    "yellow glaze",
+    "pillow",
+    "ceramic",
+    "寿州窑",
+    "黄釉",
+    "瓷枕"
+  ],
+  "confidenceNotes": "原书“附 宋代瓷枕”章节下标作“北宋（618-907年）”，纪年区间与朝代名称不一致，年代字段留空。"
+}
